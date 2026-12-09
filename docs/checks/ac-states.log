@@ -1,0 +1,14 @@
+AC | 状态项 | 期望值 | 实测值 | 证据文件
+AC1 | 列表四种状态标签渲染 | invited / active / locked / disabled 四种标签各一张截图 | 全量列表同屏可见四种标签；单状态筛选分别 8 / 23 / 7 / 7 条 | evidence/ac1.png; evidence/ac1-invited.png; evidence/ac1-active.png; evidence/ac1-locked.png; evidence/ac1-disabled.png
+AC1 | 状态标签颜色 | 邀请中 primary、正常 success、已锁定 warning、已停用 danger | 四种主题色与文案一一对应 | evidence/ac1.png
+AC2 | 授予 sys_admin 首次请求 | 后端返回 403 step_up_required，授权不落库 | 首次请求无 X-Step-Up-Token，返回 step_up_required，页面弹出 TOTP 弹窗 | evidence/ac2.png; tests/role-assign.test.tsx; docs/checks/ac2-test-output.txt
+AC2 | TOTP 重试 | 第二次请求携带验证码并成功授予 | 第二次请求 X-Step-Up-Token=123456，返回 200，系统管理员授权写入 | evidence/ac2-success.png; evidence/ac2-record.mp4; tests/role-assign.test.tsx; docs/checks/ac2-test-output.txt
+AC2 | 错误验证码 | 原地提示错误并保留弹窗等待重输 | 提示“动态验证码错误，请重新输入”，弹窗不关闭，授权未写入 | tests/role-assign.test.tsx; docs/checks/ac2-test-output.txt
+AC3 | 无 iam.user.manage 时写操作按钮 | 邀请、停用、重置密码、强制下线、分配角色、撤销均不渲染，DOM 中不存在节点 | 只读档位下 queryByTestId 全部为 null，body.innerHTML 不含对应文案 | tests/permissions.test.tsx; docs/checks/ac3-test-output.txt
+AC3 | 有权限时按钮可见 | 上述按钮全部渲染 | 完整权限档位下按钮全部出现 | tests/permissions.test.tsx; docs/checks/ac3-test-output.txt
+AC4 | 撤销最后一名系统管理员 | 展示后端 409 提示且授权保留 | 顶部提示与角色区内联提示均为“系统至少需要保留一名系统管理员，无法撤销最后一名系统管理员”，授权行仍在 | evidence/ac4.png; tests/user-detail.test.tsx; docs/checks/ac4-test-output.txt
+AC4 | 撤销普通授权 | 成功撤销并移除授权行 | 会所管理员撤销后 role-row 消失，模拟数据同步移除 | tests/user-detail.test.tsx; docs/checks/ac4-test-output.txt
+全局 | 组件测试 | 全部通过 | 5 个测试文件、29 条用例通过，退出码 0 | docs/checks/test.log
+全局 | 类型检查 | 无错误 | tsc --noEmit 退出码 0 | docs/checks/typecheck.log
+全局 | 生产构建 | 构建成功 | vite build 退出码 0 | docs/checks/build.log
+全局 | 截图与录屏 | 真实浏览器执行产物 | 9 项产物（8 张截图 + 1 段录屏），退出码 0 | docs/checks/screenshots.json; docs/checks/screenshots-run.log

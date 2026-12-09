@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-readonly/
+.cache/
+.vite/
+test-results/
+playwright-report/
+*.log
+!docs/checks/*.log
+videos-raw/
+.DS_Store

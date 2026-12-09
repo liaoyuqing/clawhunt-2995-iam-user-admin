@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-09T16:45:52.046Z",
+  "count": 9,
+  "files": [
+    "ac1-active.png",
+    "ac1-disabled.png",
+    "ac1-invited.png",
+    "ac1-locked.png",
+    "ac1.png",
+    "ac2-record.mp4",
+    "ac2-success.png",
+    "ac2.png",
+    "ac4.png"
+  ],
+  "results": [
+    {
+      "name": "ac1.png",
+      "bytes": 143065
+    },
+    {
+      "name": "ac1-invited.png",
+      "bytes": 68385
+    },
+    {
+      "name": "ac1-active.png",
+      "bytes": 141147
+    },
+    {
+      "name": "ac1-locked.png",
+      "bytes": 73365
+    },
+    {
+      "name": "ac1-disabled.png",
+      "bytes": 67787
+    },
+    {
+      "name": "ac4.png",
+      "bytes": 152751
+    },
+    {
+      "name": "ac2.png",
+      "bytes": 89965
+    },
+    {
+      "name": "ac2-success.png",
+      "bytes": 91534
+    },
+    {
+      "name": "ac2-record.mp4",
+      "bytes": 519981
+    }
+  ]
+}

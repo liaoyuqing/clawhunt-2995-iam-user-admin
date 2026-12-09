@@ -1,0 +1,26 @@
+
+> iam-user-console@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 4148 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                    0.42 kB │ gzip:   0.32 kB
+dist/assets/index-Dc-syiJl.css   237.98 kB │ gzip:  25.90 kB
+dist/assets/browser-Zjb_4-RQ.js  308.52 kB │ gzip: 102.21 kB
+dist/assets/index-JM9q9JyO.js    781.15 kB │ gzip: 240.09 kB
+✓ built in 27.51s
+node.exe : 
+At line:1 char:1
++ & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npm-cli.js ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-m
+anualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
