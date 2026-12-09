@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { FIXTURE_TOTP_WRONG } from './fixtures/demo-totp';
 import { installMockDb, renderAt } from './helpers';
 
 async function openAssignDialog(user: ReturnType<typeof userEvent.setup>) {
@@ -91,11 +92,11 @@ describe('角色分配弹窗', () => {
     await user.type(screen.getByPlaceholderText('请填写授予原因，写入审计日志'), '晋升平台管理员');
     await user.click(screen.getByRole('button', { name: '确认分配' }));
     await screen.findByTestId('stepup-dialog');
-    await user.type(screen.getByPlaceholderText('6 位动态验证码'), '000000');
+    await user.type(screen.getByPlaceholderText('6 位动态验证码'), FIXTURE_TOTP_WRONG);
     expect(await screen.findByTestId('totp-error')).toHaveTextContent('动态验证码错误，请重新输入');
     expect(screen.getByTestId('stepup-dialog')).toBeInTheDocument();
     expect(db.requestLog.length).toBe(2);
-    expect(db.requestLog[1].stepUpToken).toBe('000000');
+    expect(db.requestLog[1].stepUpToken).toBe(FIXTURE_TOTP_WRONG);
     const member = db.users.find((item) => item.id === 'u-1003');
     expect(member!.roleGrants.some((grant) => grant.role.code === 'sys_admin')).toBe(false);
   });

@@ -23,7 +23,7 @@ export interface MockDb {
   permissions: string[];
   requestLog: RequestLogEntry[];
   stepUpCode: string | null;
-  totpSource: 'env' | 'demo-fallback' | 'unconfigured';
+  totpSource: 'env' | 'unconfigured';
 }
 
 export interface DbOptions {

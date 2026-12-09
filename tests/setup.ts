@@ -2,6 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, vi } from 'vitest';
 import { server } from '../src/mocks/server';
+import { FIXTURE_TOTP } from './fixtures/demo-totp';
 
 class ResizeObserverStub {
   observe() {}
@@ -27,8 +28,9 @@ if (!window.matchMedia) {
 }
 
 beforeAll(() => {
-  // 测试用 TOTP 通过环境注入，断言里不写死任何验证码字面量。
-  vi.stubEnv('VITE_MOCK_TOTP', '246810');
+  // 通过 vitest setupFiles 注册：vi.stubEnv 同时改写 process.env 与 import.meta.env，
+  // 因此测试运行时 mock 读到的就是夹具值，不依赖 .env 文件，也不依赖 shell 环境变量。
+  vi.stubEnv('VITE_MOCK_TOTP', FIXTURE_TOTP);
   server.listen({ onUnhandledRequest: 'error' });
 });
 

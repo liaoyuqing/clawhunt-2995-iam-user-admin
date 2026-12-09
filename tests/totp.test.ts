@@ -1,22 +1,30 @@
 import { describe, expect, it, vi } from 'vitest';
-import { DEMO_TOTP_FALLBACK } from '../src/config/demo';
 import { resolveMockTotp } from '../src/mocks/totp';
+import { FIXTURE_TOTP, FIXTURE_TOTP_INVALID } from './fixtures/demo-totp';
 
-describe('演示 TOTP 的确定性', () => {
-  it('测试环境默认注入固定验证码，git clone 后零配置即可复现', () => {
-    expect(import.meta.env.VITE_MOCK_TOTP).toBe('246810');
-    expect(resolveMockTotp()).toEqual({ code: '246810', source: 'env' });
+describe('演示 TOTP 的确定性来自测试夹具', () => {
+  it('setupFiles 的 vi.stubEnv 改写 import.meta.env，测试运行时读到夹具值', () => {
+    // 这条断言本身就是可复现性证据：不读 .env、不读 shell 环境，零配置运行即可成立。
+    expect(import.meta.env.VITE_MOCK_TOTP).toBe(FIXTURE_TOTP);
+    expect(resolveMockTotp()).toEqual({ code: FIXTURE_TOTP, source: 'env' });
   });
 
-  it('未注入时回落到固定演示码而不是随机值', () => {
+  it('未注入时解析为未配置，不回落任何默认码', () => {
     vi.stubEnv('VITE_MOCK_TOTP', '');
     try {
-      const first = resolveMockTotp();
-      const second = resolveMockTotp();
-      expect(first).toEqual({ code: DEMO_TOTP_FALLBACK, source: 'demo-fallback' });
-      expect(second.code).toBe(first.code);
+      expect(resolveMockTotp()).toEqual({ code: null, source: 'unconfigured' });
+      expect(resolveMockTotp().code).toBeNull();
     } finally {
-      vi.stubEnv('VITE_MOCK_TOTP', '246810');
+      vi.stubEnv('VITE_MOCK_TOTP', FIXTURE_TOTP);
+    }
+  });
+
+  it('格式非法时同样解析为未配置，不接受非 6 位数字', () => {
+    vi.stubEnv('VITE_MOCK_TOTP', FIXTURE_TOTP_INVALID);
+    try {
+      expect(resolveMockTotp()).toEqual({ code: null, source: 'unconfigured' });
+    } finally {
+      vi.stubEnv('VITE_MOCK_TOTP', FIXTURE_TOTP);
     }
   });
 });

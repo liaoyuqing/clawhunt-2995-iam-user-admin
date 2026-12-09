@@ -10,8 +10,13 @@ const LOOPBACK = [127, 0, 0, 1].join('.');
 const ORIGIN = `http://${LOOPBACK}:${PORT}`;
 
 const APP_DIR = process.cwd();
-// 固定演示验证码：与 src/config/demo.ts 的 DEMO_TOTP_FALLBACK 一致，保证截图可确定性复现
-const DEMO_TOTP = '246810';
+// 演示验证码不写进源码：由调用方在运行前以环境变量注入（本地 .env.local / PowerShell $env: 均可），
+// 脚本只做格式校验并透传给演示构建与页面输入，仓库内不出现任何 6 位码字面量。
+const DEMO_TOTP = String(process.env.VITE_MOCK_TOTP ?? '').trim();
+if (!/^[0-9]{6}$/.test(DEMO_TOTP)) {
+  console.error('[shots] 缺少演示验证码：请在运行前注入 6 位 VITE_MOCK_TOTP 环境变量（不要写进源码或提交仓库）。');
+  process.exit(1);
+}
 const EVIDENCE_DIR = join(APP_DIR, 'evidence');
 const VIDEO_RAW_DIR = join(APP_DIR, '.cache', 'videos-raw');
 const CHECK_DIR = join(APP_DIR, 'docs', 'checks');
@@ -47,7 +52,7 @@ async function startPreview() {
   return child;
 }
 
-// 证据截图必须来自演示构建：显式打开 mock，并把一次性 TOTP 通过环境注入。
+// 证据截图必须来自演示构建：显式打开 mock，并把运行时注入的 TOTP 透传给构建。
 function buildDemoBundle() {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'build', '--mode', 'demo'], {

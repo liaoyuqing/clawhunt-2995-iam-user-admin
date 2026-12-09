@@ -3,14 +3,28 @@
 > vitest run
 
 
- RUN  v4.1.12 .
+ RUN  v4.1.12 E:/AI接单/Clawhunt-2/delivery/work/2995/app
 
- ✓ tests/totp.test.ts (2 tests) 11ms
-stderr | tests/user-detail.test.tsx > 员工详情页 > 手机号脱敏展示，页面不出现完整号码
+(node:21708) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42764) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51868) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19580) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31720) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6592) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4360) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/totp.test.ts (3 tests) 22ms
+stderr | tests/role-assign.test.tsx > 角色分配弹窗 > 弹窗列出全部角色并标注角色级别
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
-stderr | tests/role-assign.test.tsx > 角色分配弹窗 > 弹窗列出全部角色并标注角色级别
+stderr | tests/user-detail.test.tsx > 员工详情页 > 手机号脱敏展示，页面不出现完整号码
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
@@ -18,46 +32,60 @@ stderr | tests/user-list.test.tsx > 员工列表页 > 渲染表头与首屏 20 �
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
-stderr | tests/invite.test.tsx > 邀请员工抽屉 > 空表单提交时逐字段提示必填
-⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
-⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
-
 stderr | tests/permissions.test.tsx > 权限点驱动的按钮显隐 > 无 iam.user.manage 时邀请、停用、重置按钮不在 DOM 中
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
- ✓ tests/user-detail.test.tsx (7 tests) 1873ms
-     ✓ 撤销最后一名系统管理员时展示后端 409 提示  676ms
-     ✓ 撤销普通角色成功并从列表移除  344ms
- ✓ tests/permissions.test.tsx (4 tests) 4007ms
-     ✓ 无 iam.user.manage 时邀请、停用、重置按钮不在 DOM 中  1019ms
-     ✓ 拥有 iam.user.manage 时写操作按钮全部出现  1229ms
-     ✓ 后端返回 403 时页面提示缺少权限而不是静默失败  1649ms
- ✓ tests/role-assign.test.tsx (7 tests) 5647ms
-     ✓ 弹窗列出全部角色并标注角色级别  687ms
-     ✓ 未选择角色时确认给出必填提示  674ms
-     ✓ site 级角色必须选择会所，且只列出员工已归属会所  720ms
-     ✓ 未填写原因时不允许提交  414ms
-     ✓ 授予 sys_admin 触发 step_up_required，TOTP 输入后自动重试成功  1507ms
-     ✓ TOTP 错误时原地提示并保留弹窗等待重输  975ms
-     ✓ 未配置 TOTP 通道时二次验证关闭并提示，授权不写入  663ms
- ✓ tests/user-list.test.tsx (10 tests) 8151ms
-     ✓ 渲染表头与首屏 20 条员工  1041ms
-     ✓ 四种状态标签都渲染出对应文案与颜色主题  369ms
-     ✓ 关键字查询按登录名或姓名过滤  791ms
-     ✓ 会所筛选按主会所过滤，行内主会所列与所选一致  796ms
-     ✓ 角色筛选只返回持有该角色的员工，行内角色标签匹配  715ms
-     ✓ 停用必须先填原因，填写后状态变为已停用  2281ms
-     ✓ 重置密码通过短信下发临时密码并提示脱敏手机号  1173ms
-     ✓ 列表含手机号与最后登录时间列，首行有时间、未登录显示从未登录  584ms
- ✓ tests/invite.test.tsx (5 tests) 8811ms
-     ✓ 空表单提交时逐字段提示必填  1872ms
-     ✓ 登录名、姓名、手机号格式不合法时给出与后端一致的规则  1542ms
-     ✓ 登录名重复时把后端 409 回填到登录名字段  2198ms
-     ✓ 合法表单提交后新增一名邀请中员工并提示成功  2021ms
-     ✓ 取消关闭抽屉不会写入数据  1168ms
+stderr | tests/permission.test.tsx > AC3 权限点决定写操作控件是否渲染 > 只读会话的列表页：邀请、停用/启用、重置密码、解除锁定、强制下线均不渲染
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
- Test Files  6 passed (6)
-      Tests  35 passed (35)
-   Start at  03:15:47
-   Duration  39.99s (transform 79.17s, setup 9.52s, import 136.05s, tests 28.50s, environment 10.60s)
+stderr | tests/invite.test.tsx > 邀请员工抽屉 > 空表单提交时逐字段提示必填
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/user-detail.test.tsx (7 tests) 4545ms
+     ✓ 手机号脱敏展示，页面不出现完整号码  1014ms
+     ✓ 展示主会所与全部归属会所  380ms
+     ✓ 角色列表按会所分组并展示授予人与到期时间  322ms
+     ✓ 登录事件最多展示最近 20 条  315ms
+     ✓ 有效会话列表标出当前会话  444ms
+     ✓ 撤销最后一名系统管理员时展示后端 409 提示  1440ms
+     ✓ 撤销普通角色成功并从列表移除  617ms
+ ✓ tests/permission.test.tsx (3 tests) 5359ms
+     ✓ 只读会话的列表页：邀请、停用/启用、重置密码、解除锁定、强制下线均不渲染  3044ms
+     ✓ 拥有 iam.user.manage 的对照会话：上述控件全部渲染  2156ms
+ ✓ tests/permissions.test.tsx (4 tests) 7566ms
+     ✓ 无 iam.user.manage 时邀请、停用、重置按钮不在 DOM 中  2848ms
+     ✓ 拥有 iam.user.manage 时写操作按钮全部出现  2097ms
+     ✓ 后端返回 403 时页面提示缺少权限而不是静默失败  2457ms
+ ✓ tests/role-assign.test.tsx (7 tests) 9748ms
+     ✓ 弹窗列出全部角色并标注角色级别  1764ms
+     ✓ 未选择角色时确认给出必填提示  1802ms
+     ✓ site 级角色必须选择会所，且只列出员工已归属会所  1005ms
+     ✓ 未填写原因时不允许提交  655ms
+     ✓ 授予 sys_admin 触发 step_up_required，TOTP 输入后自动重试成功  2027ms
+     ✓ TOTP 错误时原地提示并保留弹窗等待重输  1286ms
+     ✓ 未配置 TOTP 通道时二次验证关闭并提示，授权不写入  1196ms
+ ✓ tests/user-list.test.tsx (10 tests) 13960ms
+     ✓ 渲染表头与首屏 20 条员工  2670ms
+     ✓ 四种状态标签都渲染出对应文案与颜色主题  840ms
+     ✓ 关键字查询按登录名或姓名过滤  1330ms
+     ✓ 会所筛选按主会所过滤，行内主会所列与所选一致  1179ms
+     ✓ 角色筛选只返回持有该角色的员工，行内角色标签匹配  1072ms
+     ✓ 停用必须先填原因，填写后状态变为已停用  3563ms
+     ✓ 重置密码通过短信下发临时密码并提示脱敏手机号  2029ms
+     ✓ 翻到第二页展示另一批员工，每页仍是 20 条  304ms
+     ✓ 列表含手机号与最后登录时间列，首行有时间、未登录显示从未登录  706ms
+ ✓ tests/invite.test.tsx (5 tests) 14964ms
+     ✓ 空表单提交时逐字段提示必填  4378ms
+     ✓ 登录名、姓名、手机号格式不合法时给出与后端一致的规则  2457ms
+     ✓ 登录名重复时把后端 409 回填到登录名字段  3505ms
+     ✓ 合法表单提交后新增一名邀请中员工并提示成功  3180ms
+     ✓ 取消关闭抽屉不会写入数据  1426ms
+
+ Test Files  7 passed (7)
+      Tests  39 passed (39)
+   Start at  04:31:20
+   Duration  44.48s (transform 94.30s, setup 11.04s, import 150.40s, tests 56.16s, environment 12.60s)
+

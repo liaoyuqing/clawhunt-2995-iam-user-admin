@@ -4,16 +4,16 @@
 
 [shots] 演示构建完成（mock 已显式开启）
 [shots] 预览服务已就绪，端口 4173
-[shots] screenshot ac1.png 161538 bytes
-[shots] screenshot ac1-invited.png 83987 bytes
-[shots] screenshot ac1-active.png 156653 bytes
-[shots] screenshot ac1-locked.png 83339 bytes
-[shots] screenshot ac1-disabled.png 77672 bytes
-[shots] screenshot ac1-site.png 107802 bytes
-[shots] screenshot ac1-role.png 41676 bytes
-[shots] screenshot ac4.png 158733 bytes
-[shots] screenshot ac2.png 100414 bytes
-[shots] screenshot ac2-success.png 97952 bytes
-[shots] video ac2-record.mp4 613226 bytes
+[shots] screenshot ac1.png 162210 bytes
+[shots] screenshot ac1-invited.png 84621 bytes
+[shots] screenshot ac1-active.png 157321 bytes
+[shots] screenshot ac1-locked.png 83982 bytes
+[shots] screenshot ac1-disabled.png 78357 bytes
+[shots] screenshot ac1-site.png 108478 bytes
+[shots] screenshot ac1-role.png 42324 bytes
+[shots] screenshot ac4.png 159264 bytes
+[shots] screenshot ac2.png 101080 bytes
+[shots] screenshot ac2-success.png 99082 bytes
+[shots] video ac2-record.mp4 658278 bytes
 [shots] evidence files: ac1-active.png, ac1-disabled.png, ac1-invited.png, ac1-locked.png, ac1-role.png, ac1-site.png, ac1.png, ac2-record.mp4, ac2-success.png, ac2.png, ac4.png
 [shots] 截图/录制合计 11 项
