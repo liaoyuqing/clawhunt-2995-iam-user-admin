@@ -2,7 +2,7 @@
 > iam-user-console@1.0.0 shots
 > node scripts/screenshots.mjs
 
-[shots] 演示构建完成（mock 已显式开启）
+[shots] 演示构建完成（mock 已显式开启，输出 dist-demo）
 [shots] 预览服务已就绪，端口 4173
 [shots] screenshot ac1.png 162210 bytes
 [shots] screenshot ac1-invited.png 84621 bytes
@@ -11,9 +11,14 @@
 [shots] screenshot ac1-disabled.png 78357 bytes
 [shots] screenshot ac1-site.png 108478 bytes
 [shots] screenshot ac1-role.png 42324 bytes
-[shots] screenshot ac4.png 159264 bytes
+[shots] screenshot ac1-keyword.png 40919 bytes
+[shots] screenshot ac4.png 160401 bytes
 [shots] screenshot ac2.png 101080 bytes
-[shots] screenshot ac2-success.png 99082 bytes
-[shots] video ac2-record.mp4 658278 bytes
-[shots] evidence files: ac1-active.png, ac1-disabled.png, ac1-invited.png, ac1-locked.png, ac1-role.png, ac1-site.png, ac1.png, ac2-record.mp4, ac2-success.png, ac2.png, ac4.png
-[shots] 截图/录制合计 11 项
+[shots] screenshot ac2-success.png 99017 bytes
+[shots] video ac2-record.mp4 564762 bytes
+[shots] 预览服务已就绪，端口 4174
+[shots] screenshot ac3-readonly-list.png 133561 bytes
+[shots] screenshot ac3-readonly-detail.png 148938 bytes
+[shots] AC3 只读档位：列表与详情写操作控件命中 0，已截图
+[shots] evidence files: ac1-active.png, ac1-disabled.png, ac1-invited.png, ac1-keyword.png, ac1-locked.png, ac1-role.png, ac1-site.png, ac1.png, ac2-record.mp4, ac2-success.png, ac2.png, ac3-readonly-detail.png, ac3-readonly-list.png, ac4.png
+[shots] 截图/录制合计 14 项

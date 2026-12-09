@@ -14,11 +14,12 @@ AC3 | 只读会话详情页 | 分配角色与撤销按钮不渲染 | assign-role
 AC3 | 后端 403 提示 | 有权限缺失时后端拒绝并给出提示 | 403 时页面提示“缺少 iam.user.manage 权限” | tests/permissions.test.tsx; docs/checks/ac3-test-output.txt
 AC4 | 撤销最后一名系统管理员 | 展示后端 409 提示且授权保留 | 顶部与内联提示均为“系统至少需要保留一名系统管理员，无法撤销最后一名系统管理员”，授权行仍在 | evidence/ac4.png; tests/user-detail.test.tsx; docs/checks/ac4-test-output.txt
 AC4 | 撤销普通授权 | 成功撤销并移除授权行 | 会所管理员撤销后 role-row 消失，模拟数据同步移除 | tests/user-detail.test.tsx; docs/checks/ac4-test-output.txt
-全局 | 组件测试 | 全部通过 | 7 个测试文件、39 条用例通过，退出码 0，44.48s | docs/checks/test.log
-全局 | 零 env 复现 | 全新副本无 .env、无 VITE_* 变量时直接测试应确定性通过 | npm ci exit 0；npm run test exit 0，39 条通过（46.62s），TOTP 用例由夹具注入 | docs/checks/zeroenv-test.log; docs/checks/install.log
+全局 | 组件测试 | 全部通过 | 8 个测试文件、40 条用例通过，退出码 0，66.53s | docs/checks/test.log
+全局 | 零 env 复现 | 全新副本无 .env、无 VITE_* 变量时直接测试应确定性通过 | npm ci exit 0（added 240 packages in 3m）；npm run test exit 0，40 条通过（66.53s），TOTP 用例由夹具注入 | docs/checks/zeroenv-test.log; docs/checks/install.log
 全局 | 类型检查 | 无错误 | tsc --noEmit 退出码 0 | docs/checks/typecheck.log
-全局 | 生产构建 | 构建成功 | vite build 退出码 0，✓ built in 37.73s | docs/checks/build.log
-全局 | 截图与录屏 | 真实浏览器执行产物 | 11 项产物（10 张截图 + 1 段录屏），合计 1,734,997 字节，退出码 0 | docs/checks/screenshots.json; docs/checks/screenshots-run.log
+全局 | 生产构建 | 构建成功 | vite build 退出码 0，✓ built in 28.90s | docs/checks/build.log
+全局 | 截图与录屏 | 真实浏览器执行产物 | 14 项产物（13 张截图 + 1 段录屏），合计 1,965,971 字节，退出码 0；演示构建输出 dist-demo 且结束即删，生产 dist 未被覆盖 | docs/checks/screenshots.json; docs/checks/screenshots-run.log
 安全 | 只读权限档位 | 运行时读取 VITE_PERMISSION_PROFILE，未设置=全权限，readonly=只读，不提供 build:readonly | src/mocks/browser.ts 按 import.meta.env.VITE_PERMISSION_PROFILE 选择档位；AC3 用例以 installMockDb 注入只读档位 | tests/permission.test.tsx
 安全 | TOTP 验证码来源 | 源码与 mock 不含 6 位验证码字面量，未配置即不可用 | src/mocks/totp.ts 仅读 VITE_MOCK_TOTP 并校验 /^[0-9]{6}$/，否则 unconfigured→403；固定值仅在 tests/fixtures/demo-totp.ts | tests/totp.test.ts; docs/checks/hygiene.log
 安全 | 生产构建 mock 边界 | 生产构建不启动 mock 拦截层；仅 DEV 或 VITE_MOCK=on 显式开启并给出告警 | npm run build（默认模式）MOCK_ENABLED=false；截图脚本以 --mode demo + VITE_MOCK=on 单独构建并记录日志 | docs/checks/build.log; docs/checks/screenshots-run.log
+安全 | 生产产物无演示码与 mock | dist 中不出现夹具验证码、MSW worker 与 step_up 授权逻辑 | 夹具码 0、mockServiceWorker 0、setupWorker 0、step_up_unavailable 0；dist 2 个 JS 共 789673 字节；截图运行后复扫仍为 0 | docs/checks/hygiene.log; docs/checks/build.log

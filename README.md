@@ -4,8 +4,8 @@
 
 - 前端：React 18 + TypeScript 5 + TDesign React + Vite
 - 接口：MSW 2 全量 mock，覆盖 403 / 409 / step_up_required / invalid_step_up
-- 测试：Vitest + Testing Library（39 条组件测试，7 个文件）
-- 取证：Playwright 真实浏览器截图与录屏，11 项产物在 `evidence/`
+- 测试：Vitest + Testing Library（40 条组件测试，8 个文件）
+- 取证：Playwright 真实浏览器截图与录屏，14 项产物在 `evidence/`
 
 ## 1. 技术栈与版本
 
@@ -124,7 +124,7 @@ npm run test                                   # 全部组件测试
 node node_modules/vitest/vitest.mjs run tests/permissions.test.tsx   # 只跑某个文件
 ```
 
-覆盖：列表渲染、列清单与筛选分页（10，含手机号/最后登录时间/从未登录、会所与角色筛选）、权限可见性与 403（4）、AC3 专项组件测试（`tests/permission.test.tsx` 3 条：只读列表页 7 个写操作控件全不在 DOM、全权限对照组全部渲染、只读详情页无分配与撤销）、角色分配与 TOTP 重试（7，含 AC2 与「未配置 TOTP 通道」分支）、TOTP 夹具与解析（`tests/totp.test.ts` 3）、详情页与撤销最后一名管理员 409（7，含 AC4）、邀请表单校验与重复登录名（5），合计 39 条。
+覆盖：列表渲染、列清单与筛选分页（10，含手机号/最后登录时间/从未登录、会所/角色/关键字筛选）、权限可见性与 403（4）、AC3 专项组件测试（`tests/permission.test.tsx` 3 条：只读列表页 7 个写操作控件全不在 DOM、全权限对照组全部渲染、只读详情页无分配与撤销）、角色分配与 TOTP 重试（7，含 AC2 与「未配置 TOTP 通道」分支）、TOTP 夹具与解析（`tests/totp.test.ts` 3）、详情页与撤销最后一名管理员 409（7，含 AC4）、邀请表单校验与重复登录名（5）、测试端 MSW 链路自证（`tests/setup-self.test.ts` 1），合计 40 条。
 
 TOTP 可复现机制：`tests/setup.ts` 通过 vitest 的 `setupFiles` 注册，在 `beforeAll` 里执行 `vi.stubEnv('VITE_MOCK_TOTP', FIXTURE_TOTP)`；Vitest 的 `vi.stubEnv` 会同时改写 `process.env` 与 `import.meta.env`，因此测试运行时 `import.meta.env.VITE_MOCK_TOTP` 读到的就是 `tests/fixtures/demo-totp.ts` 里的夹具值，不依赖任何 `.env` 文件或 shell 变量。`tests/totp.test.ts` 第一条用例直接断言 `import.meta.env.VITE_MOCK_TOTP === FIXTURE_TOTP`，这条断言本身就是零配置可复现的证据。
 
@@ -136,19 +136,21 @@ TOTP 可复现机制：`tests/setup.ts` 通过 vitest 的 `setupFiles` 注册，
 npm run build && npm run shots
 ```
 
-`scripts/screenshots.mjs` 要求运行前注入 6 位 `VITE_MOCK_TOTP`（脚本只校验格式并透传，仓库源码不含该值；例如 PowerShell `$env:VITE_MOCK_TOTP='<运行时注入>'` 后执行，或写进 gitignore 的 `.env.local`），先以 `vite build --mode demo` 构建演示包（显式 `VITE_MOCK=on`），再自行拉起预览服务（端口 4173，按需用 `SHOT_PORT` 覆盖），用 Playwright Chromium 打开页面、触发真实交互并将结果写入 `evidence/`，最后经 ffmpeg 转 mp4。运行日志与产物清单见 `docs/checks/screenshots-run.log`、`docs/checks/screenshots.json`；ffmpeg 不可用时脚本保留 webm 并在日志中说明。
+`scripts/screenshots.mjs` 要求运行前注入 6 位 `VITE_MOCK_TOTP`（脚本只校验格式并透传，仓库源码不含该值；例如 PowerShell `$env:VITE_MOCK_TOTP='<运行时注入>'` 后执行，或写进 gitignore 的 `.env.local`），先以 `vite build --mode demo --outDir dist-demo` 构建演示包（显式 `VITE_MOCK=on`，输出到 gitignore 的 dist-demo，绝不覆盖生产 dist，运行结束删除），再自行拉起预览服务（端口 4173，按需用 `SHOT_PORT` 覆盖），用 Playwright Chromium 打开页面、触发真实交互并将结果写入 `evidence/`，最后经 ffmpeg 转 mp4。除主列表与 AC1 四种状态外，脚本还会拍 `ac1-site.png`（会所筛选）、`ac1-role.png`（角色筛选）、`ac1-keyword.png`（关键字筛选），并在拍摄前断言对应计数文案；AC3 另以 `VITE_PERMISSION_PROFILE=readonly` 单独构建演示包、拍 `ac3-readonly-list.png` / `ac3-readonly-detail.png`，拍摄前断言写操作控件选择器命中数为 0，随后删除临时构建目录。运行日志与产物清单见 `docs/checks/screenshots-run.log`、`docs/checks/screenshots.json`；ffmpeg 不可用时脚本保留 webm 并在日志中说明。
 
-截图是唯一需要浏览器的步骤：首次运行前执行 `npx playwright install chromium`（或让 Playwright 使用本机已装的 Edge / Chromium）。`npm ci`、`npm run test`、`npx tsc --noEmit`、`npm run build` 均不需要浏览器，可在离线 CI 完成；`evidence/` 下的 11 项产物已随仓库提交，离线环境可直接查看，不需要重新截图。
+生产产物卫生检查（不需要浏览器）：`npm run build && npm run hygiene` 扫描 dist，断言夹具验证码、MSW worker、`setupWorker` 与 `step_up` 授权逻辑均 0 命中，输出 `docs/checks/hygiene.log`，命中非 0 时退出码 1。
+
+截图是唯一需要浏览器的步骤：首次运行前执行 `npx playwright install chromium`（或让 Playwright 使用本机已装的 Edge / Chromium）。`npm ci`、`npm run test`、`npx tsc --noEmit`、`npm run build` 均不需要浏览器，可在离线 CI 完成；`evidence/` 下的 14 项产物已随仓库提交，离线环境可直接查看，不需要重新截图。
 
 ## 10. 证据对照
 
 | 验收项 | 证据文件 |
 | --- | --- |
 | AC1 四种状态标签 | `evidence/ac1.png`、`evidence/ac1-invited.png`、`evidence/ac1-active.png`、`evidence/ac1-locked.png`、`evidence/ac1-disabled.png` |
-| 会所 / 角色筛选 | `evidence/ac1-site.png`、`evidence/ac1-role.png`、`tests/user-list.test.tsx` |
+| 状态 / 会所 / 角色 / 关键字筛选 | `evidence/ac1-site.png`、`evidence/ac1-role.png`、`evidence/ac1-keyword.png`、`tests/user-list.test.tsx` |
 | 列表列清单与最后登录时间 | `evidence/ac1.png`、`tests/user-list.test.tsx` |
 | AC2 TOTP 二次验证后重试成功 | `evidence/ac2.png`、`evidence/ac2-success.png`、`evidence/ac2-record.mp4`、`tests/role-assign.test.tsx`、`docs/checks/ac2-test-output.txt` |
-| AC3 无权限不显示写操作按钮 | `tests/permission.test.tsx`（主证据）、`tests/permissions.test.tsx`、`docs/checks/ac3-test-output.txt` |
+| AC3 无权限不显示写操作按钮 | `tests/permission.test.tsx`（主证据）、`tests/permissions.test.tsx`、`docs/checks/ac3-test-output.txt`、`evidence/ac3-readonly-list.png`、`evidence/ac3-readonly-detail.png` |
 | AC4 撤销最后一名系统管理员 409 | `evidence/ac4.png`、`tests/user-detail.test.tsx`、`docs/checks/ac4-test-output.txt` |
 | 汇总状态表 | `docs/checks/ac-states.log` |
 

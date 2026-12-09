@@ -1,10 +1,11 @@
 {
-  "generatedAt": "2026-12-09T20:27:45.782Z",
-  "count": 11,
+  "generatedAt": "2026-12-09T22:26:36.322Z",
+  "count": 14,
   "files": [
     "ac1-active.png",
     "ac1-disabled.png",
     "ac1-invited.png",
+    "ac1-keyword.png",
     "ac1-locked.png",
     "ac1-role.png",
     "ac1-site.png",
@@ -12,6 +13,8 @@
     "ac2-record.mp4",
     "ac2-success.png",
     "ac2.png",
+    "ac3-readonly-detail.png",
+    "ac3-readonly-list.png",
     "ac4.png"
   ],
   "results": [
@@ -44,8 +47,12 @@
       "bytes": 42324
     },
     {
+      "name": "ac1-keyword.png",
+      "bytes": 40919
+    },
+    {
       "name": "ac4.png",
-      "bytes": 159264
+      "bytes": 160401
     },
     {
       "name": "ac2.png",
@@ -53,11 +60,19 @@
     },
     {
       "name": "ac2-success.png",
-      "bytes": 99082
+      "bytes": 99017
     },
     {
       "name": "ac2-record.mp4",
-      "bytes": 658278
+      "bytes": 564762
+    },
+    {
+      "name": "ac3-readonly-list.png",
+      "bytes": 133561
+    },
+    {
+      "name": "ac3-readonly-detail.png",
+      "bytes": 148938
     }
   ]
 }

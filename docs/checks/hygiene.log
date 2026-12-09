@@ -1,13 +1,7 @@
-卫生扫描（本机实测，2026-12-10）
-范围：仓库全部文本文件（*.ts,*.tsx,*.mjs,*.js,*.json,*.md,*.html,*.css,*.example,*.txt），排除 node_modules、dist、evidence 二进制、docs/checks 运行日志与 package-lock.json。
-
-1) 6 位连续数字（验证码字面量风险）：2 处，全部位于 tests/fixtures/demo-totp.ts
-   tests/fixtures/demo-totp.ts:2 export const FIXTURE_TOTP = '246810';
-   tests/fixtures/demo-totp.ts:4 export const FIXTURE_TOTP_WRONG = '000000';
-   src/** 与 scripts/** 命中数 = 0；mock 未配置时不回落任何默认码（403 step_up_unavailable）。
-2) 40 位十六进制 commit sha：0 处
-3) 本机地址 / 明文凭据：localhost、127.0.0.1、Authorization: Bearer、cph_、E:\\AI接单、C:\\Users、私钥头 命中数 = 0
-4) .env 文件：仅 .env.example（变量名清单，值全部为空），无任何 .env / .env.local
-5) 客户名称 / 真实个人信息：mock 数据均为虚构（45 名员工、4 个会所、6 个角色），登录名形如 gu.qing / zhou.wei，手机号 138**** 段虚构
-
-结论：源码、脚本、README、配置样例中不含验证码字面量、密钥、40 位 sha 与本机地址；固定验证码仅作为测试夹具存在，运行时代码只从 VITE_MOCK_TOTP 读取。
+[hygiene] 默认 npm run build 的生产产物扫描（dist）
+dist JS 文件数: 2，合计字节: 789673
+夹具 6 位验证码命中: 0
+mockServiceWorker 命中: 0
+setupWorker 命中: 0
+step_up_unavailable 命中: 0
+结论: 生产产物无演示验证码、无 MSW worker、无 mock 授权逻辑

@@ -1,23 +1,23 @@
 
- RUN  v4.1.12 E:/AI接单/Clawhunt-2/delivery/work/2995/app
+ RUN  v4.1.12 .
 
-(node:25824) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(node:33352) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
 (Use `node --trace-warnings ...` to show where the warning was created)
 stderr | tests/role-assign.test.tsx > 角色分配弹窗 > 弹窗列出全部角色并标注角色级别
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
- ✓ tests/role-assign.test.tsx (7 tests) 7269ms
-     ✓ 弹窗列出全部角色并标注角色级别  1120ms
-     ✓ 未选择角色时确认给出必填提示  1291ms
-     ✓ site 级角色必须选择会所，且只列出员工已归属会所  786ms
-     ✓ 未填写原因时不允许提交  403ms
-     ✓ 授予 sys_admin 触发 step_up_required，TOTP 输入后自动重试成功  1831ms
-     ✓ TOTP 错误时原地提示并保留弹窗等待重输  1070ms
-     ✓ 未配置 TOTP 通道时二次验证关闭并提示，授权不写入  756ms
+ ✓ tests/role-assign.test.tsx (7 tests) 6939ms
+     ✓ 弹窗列出全部角色并标注角色级别  744ms
+     ✓ 未选择角色时确认给出必填提示  870ms
+     ✓ site 级角色必须选择会所，且只列出员工已归属会所  947ms
+     ✓ 未填写原因时不允许提交  488ms
+     ✓ 授予 sys_admin 触发 step_up_required，TOTP 输入后自动重试成功  1919ms
+     ✓ TOTP 错误时原地提示并保留弹窗等待重输  1149ms
+     ✓ 未配置 TOTP 通道时二次验证关闭并提示，授权不写入  807ms
 
  Test Files  1 passed (1)
       Tests  7 passed (7)
-   Start at  04:30:28
-   Duration  33.89s (transform 16.85s, setup 1.15s, import 23.45s, tests 7.27s, environment 1.25s)
+   Start at  06:09:39
+   Duration  32.26s (transform 16.85s, setup 642ms, import 23.38s, tests 6.94s, environment 794ms)
 

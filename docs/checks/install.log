@@ -1,5 +1,10 @@
-$ npm ci
-（workdir: 干净副本 .cache/verify-2995-r4，robocopy 排除 node_modules/dist/.cache；lockfileVersion 3，252 个包条目）
-added 240 packages in 2m
+
+added 240 packages in 3m
+
 36 packages are looking for funding
-退出码 0
+  run `npm fund` for details
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   msw@2.15.0 (postinstall: node -e "import('./config/scripts/postinstall.js').catch(() => void 0)")
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.

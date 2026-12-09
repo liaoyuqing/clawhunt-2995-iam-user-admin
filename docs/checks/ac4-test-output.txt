@@ -1,19 +1,19 @@
 
- RUN  v4.1.12 E:/AI接单/Clawhunt-2/delivery/work/2995/app
+ RUN  v4.1.12 .
 
-(node:37416) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(node:49912) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
 (Use `node --trace-warnings ...` to show where the warning was created)
 stderr | tests/user-detail.test.tsx > 员工详情页 > 手机号脱敏展示，页面不出现完整号码
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
- ✓ tests/user-detail.test.tsx (7 tests) 2007ms
-     ✓ 手机号脱敏展示，页面不出现完整号码  354ms
-     ✓ 撤销最后一名系统管理员时展示后端 409 提示  691ms
-     ✓ 撤销普通角色成功并从列表移除  335ms
+ ✓ tests/user-detail.test.tsx (7 tests) 3038ms
+     ✓ 手机号脱敏展示，页面不出现完整号码  687ms
+     ✓ 撤销最后一名系统管理员时展示后端 409 提示  1056ms
+     ✓ 撤销普通角色成功并从列表移除  607ms
 
  Test Files  1 passed (1)
       Tests  7 passed (7)
-   Start at  04:26:37
-   Duration  23.36s (transform 13.86s, setup 632ms, import 19.09s, tests 2.01s, environment 1.27s)
+   Start at  06:10:13
+   Duration  34.41s (transform 19.75s, setup 1.54s, import 27.23s, tests 3.04s, environment 2.02s)
 

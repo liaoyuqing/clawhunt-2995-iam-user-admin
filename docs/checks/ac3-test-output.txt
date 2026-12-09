@@ -1,28 +1,28 @@
 
- RUN  v4.1.12 E:/AI接单/Clawhunt-2/delivery/work/2995/app
+ RUN  v4.1.12 .
 
-(node:4756) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(node:43604) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:16164) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(node:17972) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
 (Use `node --trace-warnings ...` to show where the warning was created)
-stderr | tests/permissions.test.tsx > 权限点驱动的按钮显隐 > 无 iam.user.manage 时邀请、停用、重置按钮不在 DOM 中
-⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
-⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
-
 stderr | tests/permission.test.tsx > AC3 权限点决定写操作控件是否渲染 > 只读会话的列表页：邀请、停用/启用、重置密码、解除锁定、强制下线均不渲染
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
- ✓ tests/permission.test.tsx (3 tests) 3356ms
-     ✓ 只读会话的列表页：邀请、停用/启用、重置密码、解除锁定、强制下线均不渲染  1419ms
-     ✓ 拥有 iam.user.manage 的对照会话：上述控件全部渲染  1784ms
- ✓ tests/permissions.test.tsx (4 tests) 5317ms
-     ✓ 无 iam.user.manage 时邀请、停用、重置按钮不在 DOM 中  1371ms
-     ✓ 拥有 iam.user.manage 时写操作按钮全部出现  1626ms
-     ✓ 后端返回 403 时页面提示缺少权限而不是静默失败  2171ms
+stderr | tests/permissions.test.tsx > 权限点驱动的按钮显隐 > 无 iam.user.manage 时邀请、停用、重置按钮不在 DOM 中
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/permission.test.tsx (3 tests) 5372ms
+     ✓ 只读会话的列表页：邀请、停用/启用、重置密码、解除锁定、强制下线均不渲染  2134ms
+     ✓ 拥有 iam.user.manage 的对照会话：上述控件全部渲染  3045ms
+ ✓ tests/permissions.test.tsx (4 tests) 8864ms
+     ✓ 无 iam.user.manage 时邀请、停用、重置按钮不在 DOM 中  2118ms
+     ✓ 拥有 iam.user.manage 时写操作按钮全部出现  2438ms
+     ✓ 后端返回 403 时页面提示缺少权限而不是静默失败  4149ms
 
  Test Files  2 passed (2)
       Tests  7 passed (7)
-   Start at  04:25:36
-   Duration  29.95s (transform 29.33s, setup 1.74s, import 42.78s, tests 8.67s, environment 2.43s)
+   Start at  06:09:00
+   Duration  36.53s (transform 33.46s, setup 1.82s, import 49.03s, tests 14.24s, environment 2.78s)
 

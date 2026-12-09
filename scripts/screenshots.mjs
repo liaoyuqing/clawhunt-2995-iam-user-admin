@@ -39,26 +39,30 @@ async function waitForServer(url, timeoutMs = 40000) {
   throw new Error('预览服务未在预期时间内就绪');
 }
 
-async function startPreview() {
-  const child = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort', '--host', LOOPBACK], {
+async function startPreview(port = PORT, outDir = null) {
+  const args = ['node_modules/vite/bin/vite.js', 'preview', '--port', String(port), '--strictPort', '--host', LOOPBACK];
+  if (outDir) args.push('--outDir', outDir);
+  const child = spawn(process.execPath, args, {
     cwd: APP_DIR,
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   // 预览服务的启动横幅包含本机访问地址，这里只保留就绪状态，避免把地址写进日志与仓库。
   child.stdout.on('data', () => {});
   child.stderr.on('data', (chunk) => process.stderr.write(`[preview] ${chunk}`));
-  await waitForServer(ORIGIN + '/');
-  log(`预览服务已就绪，端口 ${PORT}`);
+  await waitForServer(`http://${LOOPBACK}:${port}/`);
+  log(`预览服务已就绪，端口 ${port}`);
   return child;
 }
 
 // 证据截图必须来自演示构建：显式打开 mock，并把运行时注入的 TOTP 透传给构建。
-function buildDemoBundle() {
+function buildDemoBundle(outDir = null, extraEnv = {}) {
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'build', '--mode', 'demo'], {
+    const args = ['node_modules/vite/bin/vite.js', 'build', '--mode', 'demo'];
+    if (outDir) args.push('--outDir', outDir, '--emptyOutDir');
+    const child = spawn(process.execPath, args, {
       cwd: APP_DIR,
       stdio: ['ignore', 'pipe', 'pipe'],
-      env: { ...process.env, VITE_MOCK: 'on', VITE_MOCK_TOTP: DEMO_TOTP },
+      env: { ...process.env, VITE_MOCK: 'on', VITE_MOCK_TOTP: DEMO_TOTP, ...extraEnv },
     });
     let stderr = '';
     child.stdout.on('data', () => {});
@@ -83,9 +87,11 @@ async function main() {
   await mkdir(CHECK_DIR, { recursive: true });
   await mkdir(VIDEO_RAW_DIR, { recursive: true });
 
-  await buildDemoBundle();
-  log('演示构建完成（mock 已显式开启）');
-  const preview = await startPreview();
+  // 演示构建必须单独输出目录，绝不能覆盖生产 dist：否则演示注入的验证码会残留在构建产物里。
+  const demoDir = 'dist-demo';
+  await buildDemoBundle(demoDir);
+  log('演示构建完成（mock 已显式开启，输出 ' + demoDir + '）');
+  const preview = await startPreview(PORT, demoDir);
   const browser = await chromium.launch({ headless: true });
   const results = [];
 
@@ -110,6 +116,10 @@ async function main() {
     await page.goto(ORIGIN + '/admin/users?roleCode=sys_admin', { waitUntil: 'networkidle' });
     await page.getByText(/共 1 名员工/).waitFor();
     results.push(await shot(page, 'ac1-role.png'));
+
+    await page.goto(`${ORIGIN}/admin/users?keyword=${encodeURIComponent('林舟')}`, { waitUntil: 'networkidle' });
+    await page.getByText(/共 1 名员工/).waitFor();
+    results.push(await shot(page, 'ac1-keyword.png'));
 
     await page.goto(ORIGIN + '/admin/users/u-1000', { waitUntil: 'networkidle' });
     await page.getByTestId('detail-phone').waitFor();
@@ -156,6 +166,35 @@ async function main() {
   } finally {
     await browser.close();
     preview.kill();
+    await rm(join(APP_DIR, demoDir), { recursive: true, force: true });
+  }
+
+  // AC3 只读档位：单独构建（运行时环境变量 VITE_PERMISSION_PROFILE=readonly）并截图，证明写操作按钮不渲染。
+  const readonlyDir = 'dist-demo-readonly';
+  const readonlyPort = PORT + 1;
+  const readonlyOrigin = `http://${LOOPBACK}:${readonlyPort}`;
+  await buildDemoBundle(readonlyDir, { VITE_PERMISSION_PROFILE: 'readonly' });
+  const readonlyPreview = await startPreview(readonlyPort, readonlyDir);
+  const readonlyBrowser = await chromium.launch({ headless: true });
+  try {
+    const readonlyContext = await readonlyBrowser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1, locale: 'zh-CN' });
+    const readonlyPage = await readonlyContext.newPage();
+    await readonlyPage.goto(readonlyOrigin + '/admin/users', { waitUntil: 'networkidle' });
+    await readonlyPage.getByTestId('filter-keyword').waitFor();
+    const listWriteControls = await readonlyPage.locator('[data-testid="invite-button"], [data-testid^="disable-"], [data-testid^="reset-"], [data-testid^="unlock-"], [data-testid^="revoke-sessions-"]').count();
+    if (listWriteControls !== 0) throw new Error('只读档位列表页仍渲染写操作控件：' + listWriteControls);
+    results.push(await shot(readonlyPage, 'ac3-readonly-list.png'));
+    await readonlyPage.goto(readonlyOrigin + '/admin/users/u-1000', { waitUntil: 'networkidle' });
+    await readonlyPage.getByTestId('detail-phone').waitFor();
+    const detailWriteControls = await readonlyPage.locator('[data-testid="assign-role-button"], [data-testid^="revoke-"]').count();
+    if (detailWriteControls !== 0) throw new Error('只读档位详情页仍渲染写操作控件：' + detailWriteControls);
+    results.push(await shot(readonlyPage, 'ac3-readonly-detail.png'));
+    await readonlyContext.close();
+    log('AC3 只读档位：列表与详情写操作控件命中 0，已截图');
+  } finally {
+    await readonlyBrowser.close();
+    readonlyPreview.kill();
+    await rm(join(APP_DIR, readonlyDir), { recursive: true, force: true });
   }
 
   const files = (await readdir(EVIDENCE_DIR)).filter((name) => !name.startsWith('.')).sort();
