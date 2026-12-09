@@ -4,8 +4,14 @@ import 'tdesign-react/es/style/index.css';
 import './styles.css';
 import { App } from './App';
 
+// mock 只在开发态或显式 VITE_MOCK=on 时启用；生产构建默认不启动拦截层。
+const MOCK_ENABLED = import.meta.env.DEV || import.meta.env.VITE_MOCK === 'on';
+
 async function bootstrap() {
-  if (import.meta.env.VITE_MOCK !== 'off') {
+  if (MOCK_ENABLED) {
+    if (!import.meta.env.DEV) {
+      console.warn('[safety] 演示 mock 已启用（VITE_MOCK=on），仅限评审/演示环境，切勿用于生产');
+    }
     const { worker } = await import('./mocks/browser');
     await worker.start({ onUnhandledRequest: 'bypass', quiet: true });
   }
@@ -19,4 +25,3 @@ async function bootstrap() {
 }
 
 void bootstrap();
-

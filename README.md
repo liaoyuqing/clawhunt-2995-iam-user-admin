@@ -4,8 +4,8 @@
 
 - 前端：React 18 + TypeScript 5 + TDesign React + Vite
 - 接口：MSW 2 全量 mock，覆盖 403 / 409 / step_up_required / invalid_step_up
-- 测试：Vitest + Testing Library（29 条组件测试）
-- 取证：Playwright 真实浏览器截图与录屏，产物在 `evidence/`
+- 测试：Vitest + Testing Library（32 条组件测试，5 个文件）
+- 取证：Playwright 真实浏览器截图与录屏，11 项产物在 `evidence/`
 
 ## 1. 技术栈与版本
 
@@ -100,9 +100,10 @@ npm run preview           # 需要预览只读档位时，用 vite preview --out
 ## 6. mock 与演示数据
 
 - `src/mocks/db.ts`：45 名虚构员工、4 个虚构会所、6 个角色（系统级 / 会所级 / 组织级）；登录名、姓名、手机号、登录事件 IP 全部为虚构数据，手机号在界面一律脱敏展示。
-- `src/mocks/handlers.ts`：与真实后端同构的校验与错误码，包含权限校验（无 `iam.user.manage` 的写接口一律 403）。
-- 二次验证演示验证码固定为 `123456`；连续错误验证码返回 `invalid_step_up`。
-- 关闭 mock 对接真实后端：启动时设置 `VITE_MOCK=off`（`main.tsx` 不再启动 Service Worker），并配置 `VITE_IAM_API_BASE`。
+- `src/mocks/handlers.ts`：与真实后端同构的校验与错误码，包含权限校验（无 `iam.user.manage` 的写接口一律 403）。会所筛选按员工主会所匹配，角色筛选按当前持有的角色授予匹配。
+- `src/mocks/totp.ts`：演示验证码不写死在源码与测试里，只从环境读取。`VITE_MOCK_TOTP` 为 6 位数字时使用该值；开发态未配置时随机生成 6 位并在浏览器控制台打印 developer-only 提示（仅内存，不入库）；生产构建且未配置时直接返回 `step_up_unavailable`，提示「演示环境未配置 TOTP 通道」，授权不写入。
+- mock 启用边界：`main.tsx` 只在 `import.meta.env.DEV` 或显式 `VITE_MOCK=on` 时注册 Service Worker。默认 `npm run build` 的生产产物不注册 mock 拦截层（Service Worker 不启动）；以 `VITE_MOCK=on` 构建时页面顶部显示「演示模式」横幅并在控制台告警，避免误带到预发环境。
+- 关闭 mock 对接真实后端：用默认生产构建（或 `VITE_MOCK=off`）且不配置 `VITE_MOCK_TOTP`，再设置 `VITE_IAM_API_BASE`。
 
 ## 7. 校验规则前后端共用
 
@@ -115,7 +116,7 @@ npm run test                                   # 全部组件测试
 node node_modules/vitest/vitest.mjs run tests/permissions.test.tsx   # 只跑某个文件
 ```
 
-覆盖：列表渲染与筛选分页（7）、权限可见性与 403（4，含 AC3）、角色分配与 TOTP 重试（6，含 AC2）、详情页与撤销最后一名管理员 409（7，含 AC4）、邀请表单校验与重复登录名（5）。测试直接断言 DOM 中不存在越权按钮，而不是断言样式隐藏。
+覆盖：列表渲染与筛选分页（9，含会所筛选与角色筛选）、权限可见性与 403（4，含 AC3）、角色分配与 TOTP 重试（7，含 AC2 与「未配置 TOTP 通道」分支）、详情页与撤销最后一名管理员 409（7，含 AC4）、邀请表单校验与重复登录名（5），合计 32 条。测试直接断言 DOM 中不存在越权按钮，而不是断言样式隐藏；TOTP 用例用 `vi.stubEnv` 注入验证码，断言的是「首次 403 step_up_required → 携带验证码重试成功」的流程，不断言固定值。
 
 ## 9. 截图与录屏取证
 
@@ -123,13 +124,16 @@ node node_modules/vitest/vitest.mjs run tests/permissions.test.tsx   # 只跑某
 npm run build && npm run shots
 ```
 
-`scripts/screenshots.mjs` 自行拉起生产预览（端口 4173，按需用 `SHOT_PORT` 覆盖），用 Playwright Chromium 打开页面、触发真实交互并将结果写入 `evidence/`；录制片段经 ffmpeg 转码为 mp4。运行日志与产物清单见 `docs/checks/screenshots-run.log`、`docs/checks/screenshots.json`。若本机 ffmpeg 不可用，脚本会保留 webm 原始录制并在日志中说明。
+`scripts/screenshots.mjs` 先以 `vite build --mode demo` 构建演示包（显式 `VITE_MOCK=on`，并注入一次性随机 `VITE_MOCK_TOTP`，不入库），再自行拉起预览服务（端口 4173，按需用 `SHOT_PORT` 覆盖），用 Playwright Chromium 打开页面、触发真实交互并将结果写入 `evidence/`，最后经 ffmpeg 转 mp4。运行日志与产物清单见 `docs/checks/screenshots-run.log`、`docs/checks/screenshots.json`；ffmpeg 不可用时脚本保留 webm 并在日志中说明。
+
+截图是唯一需要浏览器的步骤：首次运行前执行 `npx playwright install chromium`（或让 Playwright 使用本机已装的 Edge / Chromium）。`npm ci`、`npm run test`、`npx tsc --noEmit`、`npm run build` 均不需要浏览器，可在离线 CI 完成；`evidence/` 下的 11 项产物已随仓库提交，离线环境可直接查看，不需要重新截图。
 
 ## 10. 证据对照
 
 | 验收项 | 证据文件 |
 | --- | --- |
 | AC1 四种状态标签 | `evidence/ac1.png`、`evidence/ac1-invited.png`、`evidence/ac1-active.png`、`evidence/ac1-locked.png`、`evidence/ac1-disabled.png` |
+| 会所 / 角色筛选 | `evidence/ac1-site.png`、`evidence/ac1-role.png`、`tests/user-list.test.tsx` |
 | AC2 TOTP 二次验证后重试成功 | `evidence/ac2.png`、`evidence/ac2-success.png`、`evidence/ac2-record.mp4`、`tests/role-assign.test.tsx`、`docs/checks/ac2-test-output.txt` |
 | AC3 无权限不显示写操作按钮 | `tests/permissions.test.tsx`、`docs/checks/ac3-test-output.txt` |
 | AC4 撤销最后一名系统管理员 409 | `evidence/ac4.png`、`tests/user-detail.test.tsx`、`docs/checks/ac4-test-output.txt` |
@@ -145,5 +149,5 @@ npm run build && npm run shots
 ## 12. 已知限制
 
 - 接口为 MSW mock：真实后端就绪后按第 5 节替换 `API_BASE` 并移除 mock 启动即可，页面无需改动。
-- 二次验证为演示实现（固定验证码），真实环境由后端下发挑战并校验 TOTP。
+- 二次验证为演示实现：mock 只模拟 `step_up_required` 与重试，验证码由 `VITE_MOCK_TOTP` 或开发态随机值提供，真实环境由后端下发挑战并校验 TOTP，前端不做本地校验。
 - 登录事件与有效会话为只读展示，跨页查询与导出不在本次范围。

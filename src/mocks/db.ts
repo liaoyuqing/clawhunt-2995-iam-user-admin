@@ -22,16 +22,18 @@ export interface MockDb {
   sites: SiteRef[];
   permissions: string[];
   requestLog: RequestLogEntry[];
-  stepUpCode: string;
+  stepUpCode: string | null;
+  totpSource: 'env' | 'generated' | 'unconfigured';
 }
 
 export interface DbOptions {
   permissionProfile?: 'full' | 'readonly';
-  stepUpCode?: string;
+  stepUpCode?: string | null;
   userCount?: number;
 }
 
 import { MANAGE_PERMISSION, READ_PERMISSION, SYSTEM_ADMIN_ROLE } from '../api/permissions';
+import { resolveMockTotp } from './totp';
 
 export { MANAGE_PERMISSION, READ_PERMISSION, SYSTEM_ADMIN_ROLE };
 
@@ -302,13 +304,17 @@ export function createDb(options: DbOptions = {}): MockDb {
     users.push(buildUser(i));
   }
   const readonly = options.permissionProfile === 'readonly';
+  const totp = resolveMockTotp();
+  const stepUpCode = options.stepUpCode === undefined ? totp.code : options.stepUpCode;
+  const totpSource = options.stepUpCode === undefined ? totp.source : options.stepUpCode ? 'env' : 'unconfigured';
   return {
     users,
     roles: ROLE_DEFS,
     sites: SITE_DEFS,
     permissions: readonly ? [READ_PERMISSION] : [READ_PERMISSION, MANAGE_PERMISSION, 'iam.role.assign'],
     requestLog: [],
-    stepUpCode: options.stepUpCode ?? '123456',
+    stepUpCode,
+    totpSource,
   };
 }
 
@@ -321,4 +327,3 @@ export function sysAdminGrantCount(db: MockDb): number {
     return total + user.roleGrants.filter((grant) => grant.role.code === SYSTEM_ADMIN_ROLE).length;
   }, 0);
 }
-

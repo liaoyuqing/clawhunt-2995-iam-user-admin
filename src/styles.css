@@ -87,6 +87,16 @@ body {
 .inline-alert { margin-top: 12px; }
 .stack-8 { display: flex; flex-direction: column; gap: 8px; }
 
+
+.mock-banner {
+  background: #fff1e9;
+  color: #a13d1f;
+  border-bottom: 1px solid #ffd3bf;
+  font-size: 12px;
+  padding: 6px 24px;
+  text-align: center;
+}
+
 @media (max-width: 1200px) {
   .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .role-row { grid-template-columns: 1fr; }

@@ -22,8 +22,12 @@ export function AppShell({ children }: { children: ReactNode }) {
           </span>
         </div>
       </header>
+      {import.meta.env.VITE_MOCK === 'on' && !import.meta.env.DEV ? (
+        <div className='mock-banner' data-testid='mock-banner'>
+          演示模式：接口由浏览器内 mock 提供（VITE_MOCK=on），仅限评审环境，禁止用于生产
+        </div>
+      ) : null}
       <main className='app-main'>{children}</main>
     </div>
   );
 }
-

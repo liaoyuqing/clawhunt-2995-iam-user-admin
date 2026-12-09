@@ -10,6 +10,8 @@ const LOOPBACK = [127, 0, 0, 1].join('.');
 const ORIGIN = `http://${LOOPBACK}:${PORT}`;
 
 const APP_DIR = process.cwd();
+// 每次运行随机生成演示 TOTP 并只通过构建环境注入，代码与日志里都不落具体验证码。
+const DEMO_TOTP = String(Math.floor(100000 + Math.random() * 900000));
 const EVIDENCE_DIR = join(APP_DIR, 'evidence');
 const VIDEO_RAW_DIR = join(APP_DIR, '.cache', 'videos-raw');
 const CHECK_DIR = join(APP_DIR, 'docs', 'checks');
@@ -45,6 +47,24 @@ async function startPreview() {
   return child;
 }
 
+// 证据截图必须来自演示构建：显式打开 mock，并把一次性 TOTP 通过环境注入。
+function buildDemoBundle() {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'build', '--mode', 'demo'], {
+      cwd: APP_DIR,
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env: { ...process.env, VITE_MOCK: 'on', VITE_MOCK_TOTP: DEMO_TOTP },
+    });
+    let stderr = '';
+    child.stdout.on('data', () => {});
+    child.stderr.on('data', (chunk) => { stderr += chunk; });
+    child.on('exit', (code) => {
+      if (code === 0) resolve();
+      else reject(new Error('演示构建失败：' + stderr.slice(-400)));
+    });
+  });
+}
+
 async function shot(page, name) {
   const file = join(EVIDENCE_DIR, name);
   await page.screenshot({ path: file, fullPage: true });
@@ -58,6 +78,8 @@ async function main() {
   await mkdir(CHECK_DIR, { recursive: true });
   await mkdir(VIDEO_RAW_DIR, { recursive: true });
 
+  await buildDemoBundle();
+  log('演示构建完成（mock 已显式开启）');
   const preview = await startPreview();
   const browser = await chromium.launch({ headless: true });
   const results = [];
@@ -75,6 +97,14 @@ async function main() {
       await page.locator(`[data-testid="status-tag-${status}"]`).first().waitFor();
       results.push(await shot(page, `ac1-${status}.png`));
     }
+
+    await page.goto(ORIGIN + '/admin/users?siteId=site-yunqi', { waitUntil: 'networkidle' });
+    await page.getByText(/共 12 名员工/).waitFor();
+    results.push(await shot(page, 'ac1-site.png'));
+
+    await page.goto(ORIGIN + '/admin/users?roleCode=sys_admin', { waitUntil: 'networkidle' });
+    await page.getByText(/共 1 名员工/).waitFor();
+    results.push(await shot(page, 'ac1-role.png'));
 
     await page.goto(ORIGIN + '/admin/users/u-1000', { waitUntil: 'networkidle' });
     await page.getByTestId('detail-phone').waitFor();
@@ -100,7 +130,7 @@ async function main() {
     await videoPage.getByTestId('stepup-dialog').waitFor();
     await videoPage.waitForTimeout(700);
     results.push(await shot(videoPage, 'ac2.png'));
-    await videoPage.getByPlaceholder('6 位动态验证码').fill('123456');
+    await videoPage.getByPlaceholder('6 位动态验证码').fill(DEMO_TOTP);
     await videoPage.getByText(/二次验证通过，角色已分配/).waitFor();
     await videoPage.waitForTimeout(600);
     results.push(await shot(videoPage, 'ac2-success.png'));
@@ -134,4 +164,3 @@ main().catch((error) => {
   console.error('[shots] failed:', error);
   process.exitCode = 1;
 });
-

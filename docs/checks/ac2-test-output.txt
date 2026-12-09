@@ -1,14 +1,17 @@
+﻿
+ RUN  v4.1.12 E:/AI接单/Clawhunt-2/delivery/work/2995/app
 
- RUN  v4.1.12 .
-
-node : (node:34848) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
-At line:3 char:1
-+ node node_modules/vitest/vitest.mjs run tests/role-assign.test.tsx *> ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:34848) Ex...s not provided.:String) [], RemoteException
+node : (node:46824) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+At line:1 char:196
++ ... _COLOR='1'; node node_modules/vitest/vitest.mjs run tests/role-assign ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:46824) Ex...s not provided.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
 (Use `node --trace-warnings ...` to show where the warning was created)
+stdout | tests/role-assign.test.tsx
+[mock][developer-only] 本次会话的演示 TOTP 验证码：986388（仅内存，不入库）
+
 stderr | tests/role-assign.test.tsx > 角色分配弹窗 > 弹窗列出全部角色并标注角色级别
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. Y
 ou can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/u
@@ -17,17 +20,17 @@ pgrading/future#v7_starttransition.
 v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/futur
 e#v7_relativesplatpath.
 
- ✓ tests/role-assign.test.tsx (6 tests) 4525ms
-     ✓ 弹窗列出全部角色并标注角色级别  537ms
-     ✓ 未选择角色时确认给出必填提示  597ms
-     ✓ site 级角色必须选择会所，且只列出员工已归属会所  638ms
-     ✓ 未填写原因时不允许提交  358ms
-     ✓ 授予 sys_admin 触发 step_up_required，TOTP 输入后自动重试成功  1418ms
-     ✓ TOTP 错误时原地提示并保留弹窗等待重输  970ms
+ ✓ tests/role-assign.test.tsx > 角色分配弹窗 > 弹窗列出全部角色并标注角色级别 550ms
+ ✓ tests/role-assign.test.tsx > 角色分配弹窗 > 未选择角色时确认给出必填提示 633ms
+ ✓ tests/role-assign.test.tsx > 角色分配弹窗 > site 级角色必须选择会所，且只列出员工已归属会所 606ms
+ ✓ tests/role-assign.test.tsx > 角色分配弹窗 > 未填写原因时不允许提交 371ms
+ ✓ tests/role-assign.test.tsx > 角色分配弹窗 > 授予 sys_admin 触发 step_up_required，TOTP 输入后自动重试成功 1382ms
+ ✓ tests/role-assign.test.tsx > 角色分配弹窗 > TOTP 错误时原地提示并保留弹窗等待重输 952ms
+ ✓ tests/role-assign.test.tsx > 角色分配弹窗 > 未配置 TOTP 通道时二次验证关闭并提示，授权不写入 576ms
 
  Test Files  1 passed (1)
-      Tests  6 passed (6)
-   Start at  00:41:43
-   Duration  18.42s (transform 9.93s, setup 353ms, import 12.62s, tests 4.53s, environment 672ms)
+      Tests  7 passed (7)
+   Start at  02:30:46
+   Duration  49.67s (transform 13.81s, setup 5.15s, import 23.90s, tests 5.08s, environment 13.79s)
 
-EXIT=0
+

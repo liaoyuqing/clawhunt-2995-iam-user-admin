@@ -71,10 +71,13 @@ describe('角色分配弹窗', () => {
     expect(db.requestLog[0].path).toBe('/api/iam/users/u-1003/roles');
     expect(db.requestLog[0].stepUpToken).toBeNull();
 
-    await user.type(screen.getByPlaceholderText('6 位动态验证码'), '123456');
+    // 验证码来自环境注入，测试只断言流程，不写死具体数字。
+    const totp = String(import.meta.env.VITE_MOCK_TOTP);
+    expect(totp).toMatch(/^[0-9]{6}$/);
+    await user.type(screen.getByPlaceholderText('6 位动态验证码'), totp);
 
     await waitFor(() => expect(db.requestLog.length).toBe(2));
-    expect(db.requestLog[1].stepUpToken).toBe('123456');
+    expect(db.requestLog[1].stepUpToken).toBe(totp);
     await waitFor(() => expect(screen.queryByTestId('stepup-dialog')).toBeNull());
     const member = db.users.find((item) => item.id === 'u-1003');
     expect(member!.roleGrants.some((grant) => grant.role.code === 'sys_admin')).toBe(true);
@@ -96,5 +99,17 @@ describe('角色分配弹窗', () => {
     const member = db.users.find((item) => item.id === 'u-1003');
     expect(member!.roleGrants.some((grant) => grant.role.code === 'sys_admin')).toBe(false);
   });
-});
 
+  it('未配置 TOTP 通道时二次验证关闭并提示，授权不写入', async () => {
+    db = installMockDb({ stepUpCode: null });
+    const user = userEvent.setup();
+    await openAssignDialog(user);
+    await user.click(screen.getByText('系统管理员（系统级）'));
+    await user.type(screen.getByPlaceholderText('请填写授予原因，写入审计日志'), '晋升平台管理员');
+    await user.click(screen.getByRole('button', { name: '确认分配' }));
+    expect(await screen.findByTestId('assign-error')).toHaveTextContent('演示环境未配置 TOTP 通道');
+    expect(screen.queryByTestId('stepup-dialog')).toBeNull();
+    const member = db.users.find((item) => item.id === 'u-1003');
+    expect(member!.roleGrants.some((grant) => grant.role.code === 'sys_admin')).toBe(false);
+  });
+});

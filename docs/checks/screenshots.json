@@ -1,11 +1,13 @@
 {
-  "generatedAt": "2026-12-09T17:50:22.155Z",
-  "count": 9,
+  "generatedAt": "2026-12-09T18:23:58.324Z",
+  "count": 11,
   "files": [
     "ac1-active.png",
     "ac1-disabled.png",
     "ac1-invited.png",
     "ac1-locked.png",
+    "ac1-role.png",
+    "ac1-site.png",
     "ac1.png",
     "ac2-record.mp4",
     "ac2-success.png",
@@ -15,39 +17,47 @@
   "results": [
     {
       "name": "ac1.png",
-      "bytes": 143065
+      "bytes": 147650
     },
     {
       "name": "ac1-invited.png",
-      "bytes": 68385
+      "bytes": 72746
     },
     {
       "name": "ac1-active.png",
-      "bytes": 141147
+      "bytes": 145776
     },
     {
       "name": "ac1-locked.png",
-      "bytes": 73366
+      "bytes": 77742
     },
     {
       "name": "ac1-disabled.png",
-      "bytes": 67788
+      "bytes": 72245
+    },
+    {
+      "name": "ac1-site.png",
+      "bytes": 99638
+    },
+    {
+      "name": "ac1-role.png",
+      "bytes": 38815
     },
     {
       "name": "ac4.png",
-      "bytes": 151526
+      "bytes": 155589
     },
     {
       "name": "ac2.png",
-      "bytes": 89965
+      "bytes": 96152
     },
     {
       "name": "ac2-success.png",
-      "bytes": 91487
+      "bytes": 94702
     },
     {
       "name": "ac2-record.mp4",
-      "bytes": 529225
+      "bytes": 621603
     }
   ]
 }

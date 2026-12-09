@@ -12,6 +12,7 @@ import {
   sysAdminGrantCount,
   toSummary,
 } from './db';
+import { TOTP_UNAVAILABLE_MESSAGE } from './totp';
 
 type Json = Record<string, unknown>;
 
@@ -41,7 +42,7 @@ export function createHandlers(db: MockDb) {
 
       const filtered = db.users.filter((user) => {
         if (status && user.status !== status) return false;
-        if (siteId && !user.sites.some((site) => site.id === siteId)) return false;
+        if (siteId && user.primarySite.id !== siteId) return false;
         if (roleCode && !user.roleGrants.some((grant) => grant.role.code === roleCode)) return false;
         if (keyword) {
           const haystack = (user.loginName + ' ' + user.name + ' ' + user.phone).toLowerCase();
@@ -173,6 +174,9 @@ export function createHandlers(db: MockDb) {
         }
       }
       if (role.code === SYSTEM_ADMIN_ROLE) {
+        if (!db.stepUpCode) {
+          return reply(403, { code: 'step_up_unavailable', message: TOTP_UNAVAILABLE_MESSAGE });
+        }
         if (!stepUpToken) {
           return reply(403, {
             code: 'step_up_required',
@@ -220,4 +224,3 @@ export function createHandlers(db: MockDb) {
     }),
   ];
 }
-

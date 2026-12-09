@@ -1,14 +1,17 @@
+﻿
+ RUN  v4.1.12 E:/AI接单/Clawhunt-2/delivery/work/2995/app
 
- RUN  v4.1.12 .
-
-node : (node:26456) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
-At line:9 char:1
-+ node node_modules/vitest/vitest.mjs run tests/user-detail.test.tsx *> ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:26456) Ex...s not provided.:String) [], RemoteException
+node : (node:52716) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+At line:1 char:528
++ ... oding utf8; node node_modules/vitest/vitest.mjs run tests/user-detail ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:52716) Ex...s not provided.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
 (Use `node --trace-warnings ...` to show where the warning was created)
+stdout | tests/user-detail.test.tsx
+[mock][developer-only] 本次会话的演示 TOTP 验证码：865768（仅内存，不入库）
+
 stderr | tests/user-detail.test.tsx > 员工详情页 > 手机号脱敏展示，页面不出现完整号码
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. Y
 ou can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/u
@@ -17,13 +20,17 @@ pgrading/future#v7_starttransition.
 v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/futur
 e#v7_relativesplatpath.
 
- ✓ tests/user-detail.test.tsx (7 tests) 1602ms
-     ✓ 撤销最后一名系统管理员时展示后端 409 提示  600ms
-     ✓ 撤销普通角色成功并从列表移除  311ms
+ ✓ tests/user-detail.test.tsx > 员工详情页 > 手机号脱敏展示，页面不出现完整号码 243ms
+ ✓ tests/user-detail.test.tsx > 员工详情页 > 展示主会所与全部归属会所 118ms
+ ✓ tests/user-detail.test.tsx > 员工详情页 > 角色列表按会所分组并展示授予人与到期时间 117ms
+ ✓ tests/user-detail.test.tsx > 员工详情页 > 登录事件最多展示最近 20 条 84ms
+ ✓ tests/user-detail.test.tsx > 员工详情页 > 有效会话列表标出当前会话 96ms
+ ✓ tests/user-detail.test.tsx > 员工详情页 > 撤销最后一名系统管理员时展示后端 409 提示 554ms
+ ✓ tests/user-detail.test.tsx > 员工详情页 > 撤销普通角色成功并从列表移除 311ms
 
  Test Files  1 passed (1)
       Tests  7 passed (7)
-   Start at  00:42:21
-   Duration  19.49s (transform 12.19s, setup 794ms, import 16.14s, tests 1.60s, environment 655ms)
+   Start at  02:31:55
+   Duration  15.00s (transform 9.79s, setup 461ms, import 12.26s, tests 1.53s, environment 420ms)
 
-EXIT=0
+

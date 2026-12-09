@@ -8,7 +8,7 @@ import { createDb } from '../src/mocks/db';
 import { createHandlers } from '../src/mocks/handlers';
 import { server } from '../src/mocks/server';
 
-export function installMockDb(options: { permissionProfile?: 'full' | 'readonly'; userCount?: number } = {}) {
+export function installMockDb(options: { permissionProfile?: 'full' | 'readonly'; userCount?: number; stepUpCode?: string | null } = {}) {
   const db = createDb(options);
   server.use(...createHandlers(db));
   return db;
@@ -36,4 +36,3 @@ export async function pickSelect(user: UserEvent, testId: string, optionText: st
   if (!target) throw new Error('option not found: ' + optionText);
   await user.click(target);
 }
-

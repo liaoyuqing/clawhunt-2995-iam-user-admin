@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { installMockDb, renderAt } from './helpers';
+import { installMockDb, pickSelect, renderAt } from './helpers';
 
 const LIST = '/admin/users';
 
@@ -56,6 +56,33 @@ describe('员工列表页', () => {
     expect(screen.getByText('林舟')).toBeInTheDocument();
   });
 
+  it('会所筛选按主会所过滤，行内主会所列与所选一致', async () => {
+    const user = userEvent.setup();
+    installMockDb();
+    const { container } = renderAt(LIST);
+    await screen.findByText('顾清');
+    await pickSelect(user, 'filter-site', '云栖会所');
+    await waitFor(() => expect(container.querySelectorAll('[data-testid^="user-link-"]').length).toBe(12));
+    expect(screen.getByText(/共 12 名员工/)).toBeInTheDocument();
+    const rows = Array.from(container.querySelectorAll('tbody tr')) as HTMLElement[];
+    expect(rows.length).toBe(12);
+    for (const row of rows) expect(row.textContent).toContain('云栖会所');
+  });
+
+  it('角色筛选只返回持有该角色的员工，行内角色标签匹配', async () => {
+    const user = userEvent.setup();
+    installMockDb();
+    const { container } = renderAt(LIST);
+    await screen.findByText('顾清');
+    await pickSelect(user, 'filter-role', '系统管理员');
+    await waitFor(() => expect(container.querySelectorAll('[data-testid^="user-link-"]').length).toBe(1));
+    expect(screen.getByText(/共 1 名员工/)).toBeInTheDocument();
+    const rows = Array.from(container.querySelectorAll('tbody tr')) as HTMLElement[];
+    expect(rows.length).toBe(1);
+    expect(rows[0].textContent).toContain('系统管理员');
+    expect(rows[0].textContent).toContain('gu.qing');
+  });
+
   it('停用必须先填原因，填写后状态变为已停用', async () => {
     const user = userEvent.setup();
     renderAt(LIST);
@@ -89,4 +116,3 @@ describe('员工列表页', () => {
     expect(screen.queryByText('顾清')).toBeNull();
   });
 });
-
