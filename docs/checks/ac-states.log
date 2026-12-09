@@ -1,7 +1,7 @@
 AC | 状态项 | 期望值 | 实测值 | 证据文件
 AC1 | 列表四种状态标签渲染 | invited / active / locked / disabled 四种标签各一张截图 | 全量列表同屏可见四种标签；单状态筛选分别 8 / 23 / 7 / 7 条 | evidence/ac1.png; evidence/ac1-invited.png; evidence/ac1-active.png; evidence/ac1-locked.png; evidence/ac1-disabled.png
 AC1 | 状态标签颜色 | 邀请中 primary、正常 success、已锁定 warning、已停用 danger | 四种主题色与文案一一对应 | evidence/ac1.png
-列表 | 列清单与最后登录时间 | 表头含登录名/姓名/手机号/主会所/角色/状态/最后登录时间/操作；时间 YYYY-MM-DD HH:mm，未登录显示「从未登录」 | 8 列表头齐全，首行 u-1000 为 2026-11-28 09:12，邀请中员工显示「从未登录」 | evidence/ac1.png; tests/user-list.test.tsx
+列表 | 列清单与最后登录时间 | 表头含登录名/姓名/手机号/主会所/角色/状态/最后登录时间/操作；时间 YYYY-MM-DD HH:mm，未登录显示「从未登录」 | 8 列表头齐全，首行 u-1000 为 2026-12-09 09:12，邀请中员工显示「从未登录」 | evidence/ac1.png; tests/user-list.test.tsx
 筛选 | 会所筛选 | 选择某会所后只显示主会所为该会所的员工，行内主会所列与所选一致 | 云栖会所：共 12 名员工，每行主会所列均为云栖会所 | evidence/ac1-site.png; tests/user-list.test.tsx
 筛选 | 角色筛选 | 选择某角色后只显示持有该角色的员工，行内角色标签含该角色 | 系统管理员：共 1 名员工（gu.qing），行内标签含系统管理员 | evidence/ac1-role.png; tests/user-list.test.tsx
 AC2 | 授予 sys_admin 首次请求 | 后端返回 403 step_up_required，授权不落库 | 首次请求无 X-Step-Up-Token，返回 step_up_required，页面弹出 TOTP 弹窗 | evidence/ac2.png; tests/role-assign.test.tsx; docs/checks/ac2-test-output.txt
