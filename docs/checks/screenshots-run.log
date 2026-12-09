@@ -1,12 +1,17 @@
+﻿
+> iam-user-console@1.0.0 shots
+> node scripts/screenshots.mjs
+
 [shots] 预览服务已就绪，端口 4173
 [shots] screenshot ac1.png 143065 bytes
 [shots] screenshot ac1-invited.png 68385 bytes
 [shots] screenshot ac1-active.png 141147 bytes
-[shots] screenshot ac1-locked.png 73365 bytes
-[shots] screenshot ac1-disabled.png 67787 bytes
-[shots] screenshot ac4.png 152751 bytes
+[shots] screenshot ac1-locked.png 73366 bytes
+[shots] screenshot ac1-disabled.png 67788 bytes
+[shots] screenshot ac4.png 151526 bytes
 [shots] screenshot ac2.png 89965 bytes
-[shots] screenshot ac2-success.png 91534 bytes
-[shots] video ac2-record.mp4 519981 bytes
+[shots] screenshot ac2-success.png 91487 bytes
+[shots] video ac2-record.mp4 529225 bytes
 [shots] evidence files: ac1-active.png, ac1-disabled.png, ac1-invited.png, ac1-locked.png, ac1.png, ac2-record.mp4, ac2-success.png, ac2.png, ac4.png
 [shots] 截图/录制合计 9 项
+

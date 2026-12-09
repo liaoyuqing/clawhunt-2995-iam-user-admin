@@ -12,3 +12,4 @@ AC4 | 撤销普通授权 | 成功撤销并移除授权行 | 会所管理员撤�
 全局 | 类型检查 | 无错误 | tsc --noEmit 退出码 0 | docs/checks/typecheck.log
 全局 | 生产构建 | 构建成功 | vite build 退出码 0 | docs/checks/build.log
 全局 | 截图与录屏 | 真实浏览器执行产物 | 9 项产物（8 张截图 + 1 段录屏），退出码 0 | docs/checks/screenshots.json; docs/checks/screenshots-run.log
+全局 | 依赖安装（npm ci） | 干净副本无 node_modules，npm ci 退出码 0 且装入依赖 | exit 0，added 240 packages in 2m，lockfileVersion 3 | docs/checks/install.log

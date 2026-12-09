@@ -46,19 +46,15 @@ app
 
 ## 3. 安装依赖
 
-方式一（推荐，复用本机共享依赖池，工程内只留链接目录）：
+仓库内含 `package-lock.json`（lockfileVersion 3，252 个依赖条目），按 lock 安装保证可复现：
 
 ```bash
-node <clawhunt 技能目录>/scripts/deps-pool.mjs link <本工程目录> --apply
+npm ci
 ```
 
-方式二（独立安装，使用本地缓存目录加速）：
+预期输出：`added 240 packages`，命令退出码为 0；`node_modules/`、`.cache/`、`dist/`、`dist-readonly/` 已在 `.gitignore` 中忽略，不会进入仓库。
 
-```bash
-npm install --cache <本地缓存目录>
-```
-
-预期输出：依赖树写入 `node_modules`，命令退出码为 0；`node_modules/`、`.cache/`、`dist/`、`dist-readonly/` 已在 `.gitignore` 中忽略，不会进入仓库。
+若需要在没有 lock 的历史快照上安装，可退回 `npm install --cache <本地缓存目录>`。
 
 ## 4. 启动与构建
 
