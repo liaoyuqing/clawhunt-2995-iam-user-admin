@@ -1,33 +1,16 @@
 
  RUN  v4.1.12 .
 
-node : (node:13480) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
-At line:1 char:362
-+ ... oding utf8; node node_modules/vitest/vitest.mjs run tests/permissions ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:13480) Ex...s not provided.:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-(Use `node --trace-warnings ...` to show where the warning was created)
-stdout | tests/permissions.test.tsx
-[mock][developer-only] 本次会话的演示 TOTP 验证码：504141（仅内存，不入库）
-
 stderr | tests/permissions.test.tsx > 权限点驱动的按钮显隐 > 无 iam.user.manage 时邀请、停用、重置按钮不在 DOM 中
-⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. Y
-ou can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/u
-pgrading/future#v7_starttransition.
-⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `
-v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/futur
-e#v7_relativesplatpath.
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
- ✓ tests/permissions.test.tsx > 权限点驱动的按钮显隐 > 无 iam.user.manage 时邀请、停用、重置按钮不在 DOM 中 807ms
- ✓ tests/permissions.test.tsx > 权限点驱动的按钮显隐 > 拥有 iam.user.manage 时写操作按钮全部出现 989ms
- ✓ tests/permissions.test.tsx > 权限点驱动的按钮显隐 > 后端返回 403 时页面提示缺少权限而不是静默失败 1331ms
- ✓ tests/permissions.test.tsx > 权限点驱动的按钮显隐 > 只读账号进入详情页不显示分配角色与撤销 86ms
+ ✓ tests/permissions.test.tsx (4 tests) 3872ms
+     ✓ 无 iam.user.manage 时邀请、停用、重置按钮不在 DOM 中  905ms
+     ✓ 拥有 iam.user.manage 时写操作按钮全部出现  1323ms
+     ✓ 后端返回 403 时页面提示缺少权限而不是静默失败  1537ms
 
  Test Files  1 passed (1)
       Tests  4 passed (4)
-   Start at  02:31:37
-   Duration  17.00s (transform 9.93s, setup 405ms, import 12.71s, tests 3.22s, environment 435ms)
-
-
+   Start at  03:18:21
+   Duration  20.51s (transform 11.63s, setup 464ms, import 15.40s, tests 3.87s, environment 528ms)

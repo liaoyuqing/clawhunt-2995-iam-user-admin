@@ -35,6 +35,11 @@ export function formatDateTime(value: string | null | undefined): string {
   return normalized.slice(0, 16);
 }
 
+export function formatLastLogin(value: string | null | undefined): string {
+  if (!value) return '从未登录';
+  return formatDateTime(value);
+}
+
 export function formatDate(value: string | null | undefined): string {
   if (!value) return '—';
   return value.slice(0, 10);
@@ -43,4 +48,3 @@ export function formatDate(value: string | null | undefined): string {
 export function formatExpiry(value: string | null | undefined): string {
   return value ? formatDate(value) : '长期有效';
 }
-

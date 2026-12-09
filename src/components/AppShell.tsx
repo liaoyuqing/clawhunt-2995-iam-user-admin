@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { usePermissions } from '../auth/PermissionContext';
+import { DEMO_TOTP_FALLBACK } from '../config/demo';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { loading, permissions } = usePermissions();
@@ -24,7 +25,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       </header>
       {import.meta.env.VITE_MOCK === 'on' && !import.meta.env.DEV ? (
         <div className='mock-banner' data-testid='mock-banner'>
-          演示模式：接口由浏览器内 mock 提供（VITE_MOCK=on），仅限评审环境，禁止用于生产
+          演示环境：接口由浏览器内 mock 提供（VITE_MOCK=on），验证码固定为
+          {String(import.meta.env.VITE_MOCK_TOTP ?? '') || DEMO_TOTP_FALLBACK}（VITE_MOCK_TOTP 可覆盖）；生产环境由后端下发并校验，禁止用于生产
         </div>
       ) : null}
       <main className='app-main'>{children}</main>

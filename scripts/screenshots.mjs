@@ -10,8 +10,8 @@ const LOOPBACK = [127, 0, 0, 1].join('.');
 const ORIGIN = `http://${LOOPBACK}:${PORT}`;
 
 const APP_DIR = process.cwd();
-// 每次运行随机生成演示 TOTP 并只通过构建环境注入，代码与日志里都不落具体验证码。
-const DEMO_TOTP = String(Math.floor(100000 + Math.random() * 900000));
+// 固定演示验证码：与 src/config/demo.ts 的 DEMO_TOTP_FALLBACK 一致，保证截图可确定性复现
+const DEMO_TOTP = '246810';
 const EVIDENCE_DIR = join(APP_DIR, 'evidence');
 const VIDEO_RAW_DIR = join(APP_DIR, '.cache', 'videos-raw');
 const CHECK_DIR = join(APP_DIR, 'docs', 'checks');

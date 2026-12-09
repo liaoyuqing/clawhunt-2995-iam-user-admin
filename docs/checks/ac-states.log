@@ -1,19 +1,22 @@
 AC | 状态项 | 期望值 | 实测值 | 证据文件
 AC1 | 列表四种状态标签渲染 | invited / active / locked / disabled 四种标签各一张截图 | 全量列表同屏可见四种标签；单状态筛选分别 8 / 23 / 7 / 7 条 | evidence/ac1.png; evidence/ac1-invited.png; evidence/ac1-active.png; evidence/ac1-locked.png; evidence/ac1-disabled.png
 AC1 | 状态标签颜色 | 邀请中 primary、正常 success、已锁定 warning、已停用 danger | 四种主题色与文案一一对应 | evidence/ac1.png
+列表 | 列清单与最后登录时间 | 表头含登录名/姓名/手机号/主会所/角色/状态/最后登录时间/操作；时间 YYYY-MM-DD HH:mm，未登录显示「从未登录」 | 8 列表头齐全，首行 u-1000 为 2026-11-28 09:12，邀请中员工显示「从未登录」 | evidence/ac1.png; tests/user-list.test.tsx
 筛选 | 会所筛选 | 选择某会所后只显示主会所为该会所的员工，行内主会所列与所选一致 | 云栖会所：共 12 名员工，每行主会所列均为云栖会所 | evidence/ac1-site.png; tests/user-list.test.tsx
 筛选 | 角色筛选 | 选择某角色后只显示持有该角色的员工，行内角色标签含该角色 | 系统管理员：共 1 名员工（gu.qing），行内标签含系统管理员 | evidence/ac1-role.png; tests/user-list.test.tsx
 AC2 | 授予 sys_admin 首次请求 | 后端返回 403 step_up_required，授权不落库 | 首次请求无 X-Step-Up-Token，返回 step_up_required，页面弹出 TOTP 弹窗 | evidence/ac2.png; tests/role-assign.test.tsx; docs/checks/ac2-test-output.txt
-AC2 | TOTP 重试 | 第二次请求携带验证码并成功授予 | 第二次请求携带本次运行注入的 6 位验证码（VITE_MOCK_TOTP，随机或环境注入，不入库），返回 200，系统管理员授权写入 | evidence/ac2-success.png; evidence/ac2-record.mp4; tests/role-assign.test.tsx; docs/checks/ac2-test-output.txt
+AC2 | TOTP 重试 | 第二次请求携带正确验证码并成功授予 | 固定演示码 246810（VITE_MOCK_TOTP 可覆盖，不做随机；测试由 setup 默认注入），返回 200，系统管理员授权写入 | evidence/ac2-success.png; evidence/ac2-record.mp4; tests/role-assign.test.tsx; docs/checks/ac2-test-output.txt
 AC2 | 错误验证码 | 原地提示错误并保留弹窗等待重输 | 提示“动态验证码错误，请重新输入”，弹窗不关闭，授权未写入 | tests/role-assign.test.tsx; docs/checks/ac2-test-output.txt
 AC2 | mock 未配置 TOTP 通道 | 拒绝二次验证并提示未配置，授权不写入 | 返回 403 step_up_unavailable，提示“演示环境未配置 TOTP 通道，二次验证流程已关闭”，TOTP 弹窗不出现 | tests/role-assign.test.tsx
 AC3 | 无 iam.user.manage 时写操作按钮 | 邀请、停用、重置密码、强制下线、分配角色、撤销均不渲染，DOM 中不存在节点 | 只读档位下 queryByTestId 全部为 null，body.innerHTML 不含对应文案 | tests/permissions.test.tsx; docs/checks/ac3-test-output.txt
 AC3 | 有权限时按钮可见 | 上述按钮全部渲染 | 完整权限档位下按钮全部出现 | tests/permissions.test.tsx; docs/checks/ac3-test-output.txt
 AC4 | 撤销最后一名系统管理员 | 展示后端 409 提示且授权保留 | 顶部提示与角色区内联提示均为“系统至少需要保留一名系统管理员，无法撤销最后一名系统管理员”，授权行仍在 | evidence/ac4.png; tests/user-detail.test.tsx; docs/checks/ac4-test-output.txt
 AC4 | 撤销普通授权 | 成功撤销并移除授权行 | 会所管理员撤销后 role-row 消失，模拟数据同步移除 | tests/user-detail.test.tsx; docs/checks/ac4-test-output.txt
-全局 | 组件测试 | 全部通过 | 5 个测试文件、32 条用例通过，退出码 0，33.74s | docs/checks/test.log
+全局 | 组件测试 | 全部通过 | 6 个测试文件、35 条用例通过，退出码 0，39.99s | docs/checks/test.log
+全局 | 零 env 复现 | 无 .env、无 VITE_* 变量时测试仍确定性通过 | 全新副本仅 .env.example，VITE_* 变量数 0，35 条用例通过，退出码 0，29.94s | docs/checks/zeroenv-test.log
 全局 | 类型检查 | 无错误 | tsc --noEmit 退出码 0 | docs/checks/typecheck.log
-全局 | 生产构建 | 构建成功 | vite build 退出码 0，✓ built in 26.32s | docs/checks/build.log
-全局 | 截图与录屏 | 真实浏览器执行产物 | 11 项产物（10 张截图 + 1 段录屏），合计 1,546,401 字节，退出码 0 | docs/checks/screenshots.json; docs/checks/screenshots-run.log
+全局 | 生产构建 | 构建成功 | vite build 退出码 0，✓ built in 28.83s | docs/checks/build.log
+全局 | 截图与录屏 | 真实浏览器执行产物 | 11 项产物（10 张截图 + 1 段录屏），合计 1682992 字节，退出码 0 | docs/checks/screenshots.json; docs/checks/screenshots-run.log
 全局 | 依赖安装（npm ci） | 干净副本无 node_modules，npm ci 退出码 0 且装入依赖 | exit 0，added 240 packages in 2m，lockfileVersion 3 | docs/checks/install.log
+安全 | 只读权限档位 | 运行时读取 VITE_PERMISSION_PROFILE，未设置=全权限，readonly=只读，不提供 build:readonly | src/mocks/browser.ts 按 import.meta.env.VITE_PERMISSION_PROFILE 选择档位；AC3 用例显式 stub 为 readonly | tests/permissions.test.tsx
 安全 | 生产构建 mock 边界 | 生产构建不启动 mock 拦截层；仅 DEV 或 VITE_MOCK=on 显式开启并给出告警 | npm run build（默认模式）MOCK_ENABLED=false；截图脚本以 --mode demo + VITE_MOCK=on 单独构建并记录日志 | docs/checks/build.log; docs/checks/screenshots-run.log

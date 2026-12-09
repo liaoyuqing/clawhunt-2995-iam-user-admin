@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:43:05.444Z",
+  "generatedAt": "2026-12-09T19:22:13.002Z",
   "count": 11,
   "files": [
     "ac1-active.png",
@@ -17,47 +17,47 @@
   "results": [
     {
       "name": "ac1.png",
-      "bytes": 147650
+      "bytes": 161538
     },
     {
       "name": "ac1-invited.png",
-      "bytes": 72748
+      "bytes": 83987
     },
     {
       "name": "ac1-active.png",
-      "bytes": 145776
+      "bytes": 156653
     },
     {
       "name": "ac1-locked.png",
-      "bytes": 77740
+      "bytes": 83339
     },
     {
       "name": "ac1-disabled.png",
-      "bytes": 72247
+      "bytes": 77672
     },
     {
       "name": "ac1-site.png",
-      "bytes": 99638
+      "bytes": 107802
     },
     {
       "name": "ac1-role.png",
-      "bytes": 38815
+      "bytes": 41676
     },
     {
       "name": "ac4.png",
-      "bytes": 155593
+      "bytes": 158733
     },
     {
       "name": "ac2.png",
-      "bytes": 98006
+      "bytes": 100414
     },
     {
       "name": "ac2-success.png",
-      "bytes": 94747
+      "bytes": 97952
     },
     {
       "name": "ac2-record.mp4",
-      "bytes": 543441
+      "bytes": 613226
     }
   ]
 }

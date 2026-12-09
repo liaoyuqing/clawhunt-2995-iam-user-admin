@@ -115,4 +115,19 @@ describe('员工列表页', () => {
     await waitFor(() => expect(container.querySelectorAll('[data-testid^="user-link-"]').length).toBe(20));
     expect(screen.queryByText('顾清')).toBeNull();
   });
+
+  it('列表含手机号与最后登录时间列，首行有时间、未登录显示从未登录', async () => {
+    const user = userEvent.setup();
+    const { container } = renderAt(LIST);
+    await screen.findByText('顾清');
+    const headers = Array.from(container.querySelectorAll('thead th')).map((node) => (node.textContent ?? '').trim());
+    for (const header of ['登录名', '姓名', '手机号', '主会所', '角色', '状态', '最后登录时间', '操作']) {
+      expect(headers).toContain(header);
+    }
+    expect(screen.getByTestId('user-phone-u-1000').textContent).toMatch(/^1\d{2}\*{4}\d{4}$/);
+    expect(screen.getByTestId('last-login-u-1000').textContent).toMatch(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/);
+    await pickSelect(user, 'filter-status', '邀请中');
+    await waitFor(() => expect(container.querySelectorAll('[data-testid^="user-link-"]').length).toBe(8));
+    expect(screen.getByTestId('last-login-u-1002').textContent).toBe('从未登录');
+  });
 });

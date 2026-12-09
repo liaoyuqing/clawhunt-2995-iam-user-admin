@@ -5,110 +5,59 @@
 
  RUN  v4.1.12 .
 
-node.exe : (node:30112) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided
-.
-At line:1 char:1
-+ & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npm-cli.js ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:30112) Ex...s not provided.:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-(Use `node --trace-warnings ...` to show where the warning was created)
-(node:45148) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
-(Use `node --trace-warnings ...` to show where the warning was created)
-(node:37512) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
-(Use `node --trace-warnings ...` to show where the warning was created)
-(node:38260) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
-(Use `node --trace-warnings ...` to show where the warning was created)
-(node:26484) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
-(Use `node --trace-warnings ...` to show where the warning was created)
-stdout | tests/invite.test.tsx
-[mock][developer-only] 本次会话的演示 TOTP 验证码：577081（仅内存，不入库）
-
-stdout | tests/user-list.test.tsx
-[mock][developer-only] 本次会话的演示 TOTP 验证码：255235（仅内存，不入库）
-
-stdout | tests/permissions.test.tsx
-[mock][developer-only] 本次会话的演示 TOTP 验证码：377792（仅内存，不入库）
-
-stdout | tests/role-assign.test.tsx
-[mock][developer-only] 本次会话的演示 TOTP 验证码：366621（仅内存，不入库）
-
-stdout | tests/user-detail.test.tsx
-[mock][developer-only] 本次会话的演示 TOTP 验证码：698080（仅内存，不入库）
-
+ ✓ tests/totp.test.ts (2 tests) 11ms
 stderr | tests/user-detail.test.tsx > 员工详情页 > 手机号脱敏展示，页面不出现完整号码
-⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. Y
-ou can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/u
-pgrading/future#v7_starttransition.
-⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `
-v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/futur
-e#v7_relativesplatpath.
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
 stderr | tests/role-assign.test.tsx > 角色分配弹窗 > 弹窗列出全部角色并标注角色级别
-⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. Y
-ou can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/u
-pgrading/future#v7_starttransition.
-⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `
-v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/futur
-e#v7_relativesplatpath.
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
 stderr | tests/user-list.test.tsx > 员工列表页 > 渲染表头与首屏 20 条员工
-⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. Y
-ou can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/u
-pgrading/future#v7_starttransition.
-⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `
-v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/futur
-e#v7_relativesplatpath.
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
 stderr | tests/invite.test.tsx > 邀请员工抽屉 > 空表单提交时逐字段提示必填
-⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. Y
-ou can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/u
-pgrading/future#v7_starttransition.
-⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `
-v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/futur
-e#v7_relativesplatpath.
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
 stderr | tests/permissions.test.tsx > 权限点驱动的按钮显隐 > 无 iam.user.manage 时邀请、停用、重置按钮不在 DOM 中
-⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. Y
-ou can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/u
-pgrading/future#v7_starttransition.
-⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `
-v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/futur
-e#v7_relativesplatpath.
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
- ✓ tests/user-detail.test.tsx (7 tests) 1525ms
-     ✓ 撤销最后一名系统管理员时展示后端 409 提示  577ms
- ✓ tests/permissions.test.tsx (4 tests) 3299ms
-     ✓ 无 iam.user.manage 时邀请、停用、重置按钮不在 DOM 中  856ms
-     ✓ 拥有 iam.user.manage 时写操作按钮全部出现  1019ms
-     ✓ 后端返回 403 时页面提示缺少权限而不是静默失败  1341ms
- ✓ tests/role-assign.test.tsx (7 tests) 5001ms
-     ✓ 弹窗列出全部角色并标注角色级别  525ms
-     ✓ 未选择角色时确认给出必填提示  645ms
-     ✓ site 级角色必须选择会所，且只列出员工已归属会所  643ms
-     ✓ 未填写原因时不允许提交  373ms
-     ✓ 授予 sys_admin 触发 step_up_required，TOTP 输入后自动重试成功  1400ms
-     ✓ TOTP 错误时原地提示并保留弹窗等待重输  826ms
-     ✓ 未配置 TOTP 通道时二次验证关闭并提示，授权不写入  579ms
- ✓ tests/user-list.test.tsx (9 tests) 6175ms
-     ✓ 渲染表头与首屏 20 条员工  853ms
-     ✓ 四种状态标签都渲染出对应文案与颜色主题  303ms
-     ✓ 关键字查询按登录名或姓名过滤  670ms
-     ✓ 会所筛选按主会所过滤，行内主会所列与所选一致  660ms
-     ✓ 角色筛选只返回持有该角色的员工，行内角色标签匹配  524ms
-     ✓ 停用必须先填原因，填写后状态变为已停用  1812ms
-     ✓ 重置密码通过短信下发临时密码并提示脱敏手机号  1056ms
- ✓ tests/invite.test.tsx (5 tests) 7638ms
-     ✓ 空表单提交时逐字段提示必填  1550ms
-     ✓ 登录名、姓名、手机号格式不合法时给出与后端一致的规则  1299ms
-     ✓ 登录名重复时把后端 409 回填到登录名字段  1835ms
-     ✓ 合法表单提交后新增一名邀请中员工并提示成功  1827ms
-     ✓ 取消关闭抽屉不会写入数据  1118ms
+ ✓ tests/user-detail.test.tsx (7 tests) 1873ms
+     ✓ 撤销最后一名系统管理员时展示后端 409 提示  676ms
+     ✓ 撤销普通角色成功并从列表移除  344ms
+ ✓ tests/permissions.test.tsx (4 tests) 4007ms
+     ✓ 无 iam.user.manage 时邀请、停用、重置按钮不在 DOM 中  1019ms
+     ✓ 拥有 iam.user.manage 时写操作按钮全部出现  1229ms
+     ✓ 后端返回 403 时页面提示缺少权限而不是静默失败  1649ms
+ ✓ tests/role-assign.test.tsx (7 tests) 5647ms
+     ✓ 弹窗列出全部角色并标注角色级别  687ms
+     ✓ 未选择角色时确认给出必填提示  674ms
+     ✓ site 级角色必须选择会所，且只列出员工已归属会所  720ms
+     ✓ 未填写原因时不允许提交  414ms
+     ✓ 授予 sys_admin 触发 step_up_required，TOTP 输入后自动重试成功  1507ms
+     ✓ TOTP 错误时原地提示并保留弹窗等待重输  975ms
+     ✓ 未配置 TOTP 通道时二次验证关闭并提示，授权不写入  663ms
+ ✓ tests/user-list.test.tsx (10 tests) 8151ms
+     ✓ 渲染表头与首屏 20 条员工  1041ms
+     ✓ 四种状态标签都渲染出对应文案与颜色主题  369ms
+     ✓ 关键字查询按登录名或姓名过滤  791ms
+     ✓ 会所筛选按主会所过滤，行内主会所列与所选一致  796ms
+     ✓ 角色筛选只返回持有该角色的员工，行内角色标签匹配  715ms
+     ✓ 停用必须先填原因，填写后状态变为已停用  2281ms
+     ✓ 重置密码通过短信下发临时密码并提示脱敏手机号  1173ms
+     ✓ 列表含手机号与最后登录时间列，首行有时间、未登录显示从未登录  584ms
+ ✓ tests/invite.test.tsx (5 tests) 8811ms
+     ✓ 空表单提交时逐字段提示必填  1872ms
+     ✓ 登录名、姓名、手机号格式不合法时给出与后端一致的规则  1542ms
+     ✓ 登录名重复时把后端 409 回填到登录名字段  2198ms
+     ✓ 合法表单提交后新增一名邀请中员工并提示成功  2021ms
+     ✓ 取消关闭抽屉不会写入数据  1168ms
 
- Test Files  5 passed (5)
-      Tests  32 passed (32)
-   Start at  02:41:18
-   Duration  33.74s (transform 58.35s, setup 8.12s, import 111.54s, tests 23.64s, environment 8.74s)
-
-
+ Test Files  6 passed (6)
+      Tests  35 passed (35)
+   Start at  03:15:47
+   Duration  39.99s (transform 79.17s, setup 9.52s, import 136.05s, tests 28.50s, environment 10.60s)

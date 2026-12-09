@@ -9,7 +9,7 @@ import { ConfirmActionDialog } from '../components/ConfirmActionDialog';
 import { InviteDrawer } from '../components/InviteDrawer';
 import { StatusTag } from '../components/StatusTag';
 import { MANAGE_PERMISSION } from '../api/permissions';
-import { STATUS_META, STATUS_ORDER, formatDateTime } from '../utils/format';
+import { STATUS_META, STATUS_ORDER, formatLastLogin, maskPhone } from '../utils/format';
 
 const PAGE_SIZE = 20;
 
@@ -127,6 +127,7 @@ export function UserListPage() {
         ),
       },
       { colKey: 'name', title: '姓名', width: 110, cell: ({ row }) => <span data-testid={'user-name-' + row.id}>{row.name}</span> },
+      { colKey: 'phone', title: '手机号', width: 140, cell: ({ row }) => <span data-testid={'user-phone-' + row.id}>{maskPhone(row.phone)}</span> },
       { colKey: 'primarySite', title: '主会所', width: 140, cell: ({ row }) => row.primarySite.name },
       {
         colKey: 'roles',
@@ -142,7 +143,12 @@ export function UserListPage() {
         ),
       },
       { colKey: 'status', title: '状态', width: 110, cell: ({ row }) => <StatusTag status={row.status} /> },
-      { colKey: 'lastLoginAt', title: '最后登录时间', width: 170, cell: ({ row }) => formatDateTime(row.lastLoginAt) },
+      {
+        colKey: 'lastLoginAt',
+        title: '最后登录时间',
+        width: 170,
+        cell: ({ row }) => <span data-testid={'last-login-' + row.id}>{formatLastLogin(row.lastLoginAt)}</span>,
+      },
       {
         colKey: 'actions',
         title: '操作',
@@ -323,4 +329,3 @@ export function UserListPage() {
     </div>
   );
 }
-
