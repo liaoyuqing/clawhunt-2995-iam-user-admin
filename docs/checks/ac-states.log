@@ -11,9 +11,9 @@ AC3 | 无 iam.user.manage 时写操作按钮 | 邀请、停用、重置密码、
 AC3 | 有权限时按钮可见 | 上述按钮全部渲染 | 完整权限档位下按钮全部出现 | tests/permissions.test.tsx; docs/checks/ac3-test-output.txt
 AC4 | 撤销最后一名系统管理员 | 展示后端 409 提示且授权保留 | 顶部提示与角色区内联提示均为“系统至少需要保留一名系统管理员，无法撤销最后一名系统管理员”，授权行仍在 | evidence/ac4.png; tests/user-detail.test.tsx; docs/checks/ac4-test-output.txt
 AC4 | 撤销普通授权 | 成功撤销并移除授权行 | 会所管理员撤销后 role-row 消失，模拟数据同步移除 | tests/user-detail.test.tsx; docs/checks/ac4-test-output.txt
-全局 | 组件测试 | 全部通过 | 5 个测试文件、32 条用例通过，退出码 0，29.49s | docs/checks/test.log
+全局 | 组件测试 | 全部通过 | 5 个测试文件、32 条用例通过，退出码 0，33.74s | docs/checks/test.log
 全局 | 类型检查 | 无错误 | tsc --noEmit 退出码 0 | docs/checks/typecheck.log
-全局 | 生产构建 | 构建成功 | vite build 退出码 0，✓ built in 23.86s | docs/checks/build.log
-全局 | 截图与录屏 | 真实浏览器执行产物 | 11 项产物（10 张截图 + 1 段录屏），合计 1,622,658 字节，退出码 0 | docs/checks/screenshots.json; docs/checks/screenshots-run.log
+全局 | 生产构建 | 构建成功 | vite build 退出码 0，✓ built in 26.32s | docs/checks/build.log
+全局 | 截图与录屏 | 真实浏览器执行产物 | 11 项产物（10 张截图 + 1 段录屏），合计 1,546,401 字节，退出码 0 | docs/checks/screenshots.json; docs/checks/screenshots-run.log
 全局 | 依赖安装（npm ci） | 干净副本无 node_modules，npm ci 退出码 0 且装入依赖 | exit 0，added 240 packages in 2m，lockfileVersion 3 | docs/checks/install.log
 安全 | 生产构建 mock 边界 | 生产构建不启动 mock 拦截层；仅 DEV 或 VITE_MOCK=on 显式开启并给出告警 | npm run build（默认模式）MOCK_ENABLED=false；截图脚本以 --mode demo + VITE_MOCK=on 单独构建并记录日志 | docs/checks/build.log; docs/checks/screenshots-run.log

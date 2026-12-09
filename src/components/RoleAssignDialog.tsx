@@ -252,7 +252,7 @@ export function RoleAssignDialog({ visible, user, roles, onClose, onAssigned }: 
             onChange={(value) => onTotpChange(String(value))}
           />
           {totpError ? <span className='totp-error' data-testid='totp-error'>{totpError}</span> : null}
-          <span className='field-hint'>演示验证码：123456（mock 固定值，生产环境由后端校验 TOTP）</span>
+          <span className='field-hint'>验证码由演示环境注入（VITE_MOCK_TOTP）或开发态随机生成，生产环境由后端校验 TOTP</span>
         </div>
       </Dialog>
     </>

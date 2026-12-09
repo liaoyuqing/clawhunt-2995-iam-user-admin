@@ -1,5 +1,5 @@
-﻿
- RUN  v4.1.12 E:/AI接单/Clawhunt-2/delivery/work/2995/app
+
+ RUN  v4.1.12 .
 
 node : (node:46824) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
 At line:1 char:196

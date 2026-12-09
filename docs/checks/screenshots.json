@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:23:58.324Z",
+  "generatedAt": "2026-12-09T18:43:05.444Z",
   "count": 11,
   "files": [
     "ac1-active.png",
@@ -21,7 +21,7 @@
     },
     {
       "name": "ac1-invited.png",
-      "bytes": 72746
+      "bytes": 72748
     },
     {
       "name": "ac1-active.png",
@@ -29,11 +29,11 @@
     },
     {
       "name": "ac1-locked.png",
-      "bytes": 77742
+      "bytes": 77740
     },
     {
       "name": "ac1-disabled.png",
-      "bytes": 72245
+      "bytes": 72247
     },
     {
       "name": "ac1-site.png",
@@ -45,19 +45,19 @@
     },
     {
       "name": "ac4.png",
-      "bytes": 155589
+      "bytes": 155593
     },
     {
       "name": "ac2.png",
-      "bytes": 96152
+      "bytes": 98006
     },
     {
       "name": "ac2-success.png",
-      "bytes": 94702
+      "bytes": 94747
     },
     {
       "name": "ac2-record.mp4",
-      "bytes": 621603
+      "bytes": 543441
     }
   ]
 }
